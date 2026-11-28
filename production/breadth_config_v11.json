@@ -1,0 +1,40 @@
+{
+  "version": "1.1.0",
+  "frequency": "W-FRI",
+  "matrix": "data/blind_matrix_2026_09_25.csv",
+  "thresholds": {
+    "stress_z": 1.5,
+    "k_of_8": 4,
+    "watch_breadth": 3,
+    "exit_weeks": 2,
+    "episode_cooldown_weeks": 6,
+    "anchor_lead_days": 30,
+    "anchor_grace_days": 5
+  },
+  "directions": {
+    "S_01": -1,
+    "S_02": 1,
+    "S_03": 1,
+    "S_04": -1,
+    "S_05": 1,
+    "S_06": 1,
+    "S_07": 1,
+    "S_08": 1
+  },
+  "absolute_move": ["S_08"],
+  "conditioning": {
+    "log_returns": ["S_01", "S_02", "S_03", "S_05", "S_07", "S_08"],
+    "differences": ["S_04", "S_06"],
+    "reason": "levels grow over decades; nominal-diff sigma shrinks with the level. Log returns are scale-free for strictly positive levels; spreads/indices that can be negative stay on differences."
+  },
+  "calibration": "pre-2005 mean/std of the conditioned change, frozen",
+  "acceptance": {
+    "min_catches": 6,
+    "max_false_alarms_per_year": 2.0,
+    "anchors_total": 8
+  },
+  "provenance": {
+    "rule": "breadth consensus: at least k of 8 layers beyond stress_z in their stress direction",
+    "parent": "v1.0 (same rule and thresholds, corrected conditioning only)"
+  }
+}

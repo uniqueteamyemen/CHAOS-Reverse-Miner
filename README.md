@@ -409,6 +409,32 @@ Data notes (all disclosed in `results/forward_data_sources_2026_11_28.json`):
 - The engine's `PASS` refers to the historical anchors and false-alarm gate; it
   is not evidence about the November 2026 signal.
 
+### 8.2.6 Scale correction (v1.1) - nominal sigma was not scale-invariant
+
+The v1.0 rule measured weekly **nominal differences**. Because price levels grew,
+a 39-point S&P move is 0.53% today but was 3.7% before 2005; the 1.5-sigma
+threshold silently loosened over time. Verified correction:
+
+| Column | v1.0 1.5σ (nominal) | v1.1 1.5σ (log return) |
+|---|---|---|
+| S_01 | 39.37 points | **3.70 %** |
+| S_02 | $10.41 | **3.05 %** |
+| S_08 | $2.49 | **8.51 %** |
+
+Consequences, computed on the same matrices:
+
+- November 2026: the two ALARM weeks become **WATCH (3/8)**; the forward ALARM
+  claim is **withdrawn**.
+- History: **7/8 -> 6/8**, early **4 -> 3**, false alarms **0.877 -> 0.419/year**;
+  COVID_2020 is now a miss and the Ukraine lead falls from +27 to +13 days.
+- Rule and thresholds are unchanged; only the conditioning differs (log returns
+  for strictly positive levels, differences for the curve spread and NFCI).
+
+v1.1 lives in `production/breadth_engine_v11.py` with config
+`production/breadth_config_v11.json` (SHA-256 `a606d60f…`). v1.0 remains in the
+repository as an annotated historical record, not a valid forward engine.
+Full evidence: `results/breadth_scale_audit.md`.
+
 ## 9. Reproduce locally
 
 ```bash

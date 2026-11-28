@@ -1,0 +1,571 @@
+{
+  "as_of": "2026-11-27",
+  "config": {
+    "absolute_move": [
+      "S_08"
+    ],
+    "acceptance": {
+      "anchors_total": 8,
+      "max_false_alarms_per_year": 2.0,
+      "min_catches": 6
+    },
+    "calibration": "pre-2005 mean/std of the conditioned change, frozen",
+    "conditioning": {
+      "differences": [
+        "S_04",
+        "S_06"
+      ],
+      "log_returns": [
+        "S_01",
+        "S_02",
+        "S_03",
+        "S_05",
+        "S_07",
+        "S_08"
+      ],
+      "reason": "levels grow over decades; nominal-diff sigma shrinks with the level. Log returns are scale-free for strictly positive levels; spreads/indices that can be negative stay on differences."
+    },
+    "directions": {
+      "S_01": -1,
+      "S_02": 1,
+      "S_03": 1,
+      "S_04": -1,
+      "S_05": 1,
+      "S_06": 1,
+      "S_07": 1,
+      "S_08": 1
+    },
+    "frequency": "W-FRI",
+    "matrix": "data/blind_matrix_2026_09_25.csv",
+    "provenance": {
+      "parent": "v1.0 (same rule and thresholds, corrected conditioning only)",
+      "rule": "breadth consensus: at least k of 8 layers beyond stress_z in their stress direction"
+    },
+    "thresholds": {
+      "anchor_grace_days": 5,
+      "anchor_lead_days": 30,
+      "episode_cooldown_weeks": 6,
+      "exit_weeks": 2,
+      "k_of_8": 4,
+      "stress_z": 1.5,
+      "watch_breadth": 3
+    },
+    "version": "1.1.0"
+  },
+  "config_sha256": "a606d60fb1234cb43ad855343842d4464caa3d56f3ab3e45ce9f90a1b7b2d009",
+  "engine": "CHAOS-Reverse-Miner/breadth-engine-v1.1",
+  "evaluation": {
+    "alarm_episodes": [
+      {
+        "end": "2001-03-23",
+        "peak_breadth": 4,
+        "peak_week": "2001-03-16",
+        "start": "2001-03-16",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05",
+          "S_08"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2001-09-21",
+        "peak_breadth": 5,
+        "peak_week": "2001-09-21",
+        "start": "2001-09-21",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 1
+      },
+      {
+        "end": "2007-08-03",
+        "peak_breadth": 4,
+        "peak_week": "2007-07-27",
+        "start": "2007-07-27",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05",
+          "S_06"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2007-11-16",
+        "peak_breadth": 4,
+        "peak_week": "2007-11-09",
+        "start": "2007-11-09",
+        "stressed_layers": [
+          "S_02",
+          "S_03",
+          "S_05",
+          "S_06"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2008-11-21",
+        "peak_breadth": 6,
+        "peak_week": "2008-11-21",
+        "start": "2008-09-19",
+        "stressed_layers": [
+          "S_01",
+          "S_02",
+          "S_04",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 8
+      },
+      {
+        "end": "2010-05-28",
+        "peak_breadth": 5,
+        "peak_week": "2010-05-07",
+        "start": "2010-05-07",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 4
+      },
+      {
+        "end": "2010-08-20",
+        "peak_breadth": 4,
+        "peak_week": "2010-08-13",
+        "start": "2010-08-13",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_04",
+          "S_05"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2011-09-30",
+        "peak_breadth": 5,
+        "peak_week": "2011-08-19",
+        "start": "2011-07-29",
+        "stressed_layers": [
+          "S_01",
+          "S_02",
+          "S_03",
+          "S_04",
+          "S_06"
+        ],
+        "weeks": 7
+      },
+      {
+        "end": "2012-06-08",
+        "peak_breadth": 4,
+        "peak_week": "2012-05-18",
+        "start": "2012-05-18",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_04",
+          "S_06"
+        ],
+        "weeks": 4
+      },
+      {
+        "end": "2015-08-28",
+        "peak_breadth": 6,
+        "peak_week": "2015-08-21",
+        "start": "2015-08-21",
+        "stressed_layers": [
+          "S_01",
+          "S_02",
+          "S_03",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2016-01-15",
+        "peak_breadth": 5,
+        "peak_week": "2016-01-08",
+        "start": "2015-12-11",
+        "stressed_layers": [
+          "S_01",
+          "S_02",
+          "S_03",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 4
+      },
+      {
+        "end": "2018-11-30",
+        "peak_breadth": 4,
+        "peak_week": "2018-11-23",
+        "start": "2018-11-23",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2020-04-03",
+        "peak_breadth": 5,
+        "peak_week": "2020-02-28",
+        "start": "2020-02-28",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 6
+      },
+      {
+        "end": "2021-12-03",
+        "peak_breadth": 4,
+        "peak_week": "2021-11-26",
+        "start": "2021-11-26",
+        "stressed_layers": [
+          "S_03",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2022-03-11",
+        "peak_breadth": 5,
+        "peak_week": "2022-03-04",
+        "start": "2022-02-11",
+        "stressed_layers": [
+          "S_02",
+          "S_04",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 3
+      },
+      {
+        "end": "2022-06-10",
+        "peak_breadth": 4,
+        "peak_week": "2022-05-20",
+        "start": "2022-05-20",
+        "stressed_layers": [
+          "S_04",
+          "S_05",
+          "S_06",
+          "S_07"
+        ],
+        "weeks": 3
+      },
+      {
+        "end": "2023-03-24",
+        "peak_breadth": 5,
+        "peak_week": "2023-03-10",
+        "start": "2023-03-10",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05",
+          "S_06",
+          "S_07"
+        ],
+        "weeks": 3
+      },
+      {
+        "end": "2025-04-11",
+        "peak_breadth": 5,
+        "peak_week": "2025-04-04",
+        "start": "2025-04-04",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 2
+      }
+    ],
+    "anchors": [
+      {
+        "alarm_date": "2007-11-09",
+        "anchor": "NBER_2007",
+        "anchor_date": "2007-12-01",
+        "caught": true,
+        "early": true,
+        "lead_days": 22,
+        "state_at_anchor": "WATCH"
+      },
+      {
+        "alarm_date": "2008-09-19",
+        "anchor": "GFC_2008",
+        "anchor_date": "2008-09-15",
+        "caught": true,
+        "early": false,
+        "lead_days": -4,
+        "state_at_anchor": "QUIET"
+      },
+      {
+        "alarm_date": "2011-07-29",
+        "anchor": "EURO_DEBT_2011",
+        "anchor_date": "2011-08-05",
+        "caught": true,
+        "early": true,
+        "lead_days": 7,
+        "state_at_anchor": "ALARM"
+      },
+      {
+        "alarm_date": null,
+        "anchor": "OIL_DECLINE_2014",
+        "anchor_date": "2014-06-01",
+        "caught": false,
+        "early": false,
+        "lead_days": null,
+        "state_at_anchor": "QUIET"
+      },
+      {
+        "alarm_date": "2015-12-11",
+        "anchor": "HY_ENERGY_2015",
+        "anchor_date": "2015-12-11",
+        "caught": true,
+        "early": false,
+        "lead_days": 0,
+        "state_at_anchor": "ALARM"
+      },
+      {
+        "alarm_date": null,
+        "anchor": "COVID_2020",
+        "anchor_date": "2020-02-01",
+        "caught": false,
+        "early": false,
+        "lead_days": null,
+        "state_at_anchor": "QUIET"
+      },
+      {
+        "alarm_date": "2022-02-11",
+        "anchor": "UKRAINE_2022",
+        "anchor_date": "2022-02-24",
+        "caught": true,
+        "early": true,
+        "lead_days": 13,
+        "state_at_anchor": "WATCH"
+      },
+      {
+        "alarm_date": "2023-03-10",
+        "anchor": "SVB_2023",
+        "anchor_date": "2023-03-10",
+        "caught": true,
+        "early": false,
+        "lead_days": 0,
+        "state_at_anchor": "ALARM"
+      }
+    ],
+    "anchors_total": 8,
+    "catches": 6,
+    "early_catches": 3,
+    "false_alarm_episodes": [
+      {
+        "end": "2001-03-23",
+        "peak_breadth": 4,
+        "peak_week": "2001-03-16",
+        "start": "2001-03-16",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05",
+          "S_08"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2001-09-21",
+        "peak_breadth": 5,
+        "peak_week": "2001-09-21",
+        "start": "2001-09-21",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 1
+      },
+      {
+        "end": "2007-08-03",
+        "peak_breadth": 4,
+        "peak_week": "2007-07-27",
+        "start": "2007-07-27",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05",
+          "S_06"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2010-05-28",
+        "peak_breadth": 5,
+        "peak_week": "2010-05-07",
+        "start": "2010-05-07",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 4
+      },
+      {
+        "end": "2010-08-20",
+        "peak_breadth": 4,
+        "peak_week": "2010-08-13",
+        "start": "2010-08-13",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_04",
+          "S_05"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2012-06-08",
+        "peak_breadth": 4,
+        "peak_week": "2012-05-18",
+        "start": "2012-05-18",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_04",
+          "S_06"
+        ],
+        "weeks": 4
+      },
+      {
+        "end": "2015-08-28",
+        "peak_breadth": 6,
+        "peak_week": "2015-08-21",
+        "start": "2015-08-21",
+        "stressed_layers": [
+          "S_01",
+          "S_02",
+          "S_03",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2018-11-30",
+        "peak_breadth": 4,
+        "peak_week": "2018-11-23",
+        "start": "2018-11-23",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2021-12-03",
+        "peak_breadth": 4,
+        "peak_week": "2021-11-26",
+        "start": "2021-11-26",
+        "stressed_layers": [
+          "S_03",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 2
+      },
+      {
+        "end": "2022-06-10",
+        "peak_breadth": 4,
+        "peak_week": "2022-05-20",
+        "start": "2022-05-20",
+        "stressed_layers": [
+          "S_04",
+          "S_05",
+          "S_06",
+          "S_07"
+        ],
+        "weeks": 3
+      },
+      {
+        "end": "2025-04-11",
+        "peak_breadth": 5,
+        "peak_week": "2025-04-04",
+        "start": "2025-04-04",
+        "stressed_layers": [
+          "S_01",
+          "S_03",
+          "S_05",
+          "S_06",
+          "S_08"
+        ],
+        "weeks": 2
+      }
+    ],
+    "false_alarms": 11,
+    "false_alarms_per_year": 0.419,
+    "synchronous_catches": 3,
+    "verdict": "PASS",
+    "years": 26.24
+  },
+  "forward_shadow": {
+    "active": true
+  },
+  "generated_at_utc": "2026-11-28T19:14:19+00:00",
+  "live": {
+    "as_of": "2026-11-27",
+    "breadth": 1,
+    "breadth_required_for_alarm": 4,
+    "last_8_weeks_breadth": [
+      0,
+      1,
+      0,
+      1,
+      3,
+      0,
+      3,
+      1
+    ],
+    "layers_total": 8,
+    "state": "WATCH",
+    "stressed_layers": [
+      "S_02"
+    ]
+  },
+  "log_conditioned_columns": [
+    "S_01",
+    "S_02",
+    "S_03",
+    "S_05",
+    "S_07",
+    "S_08"
+  ]
+}

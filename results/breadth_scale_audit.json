@@ -1,0 +1,33 @@
+{
+  "audit": "nominal-difference sigma vs log-return sigma",
+  "date": "2026-11-28",
+  "config_hashes": {
+    "v1_0": "268d6b6bda5c6b6b9e16a8b9be108ac6a1d8841b142f464cc97898be79885e21",
+    "v1_1": "a606d60fb1234cb4"
+  },
+  "thresholds_pre2005": {
+    "S_01": {"nominal_points": 39.368, "log_return_pct": 3.701, "pct_of_2026_level": 0.53},
+    "S_02": {"nominal_dollars": 10.4131, "log_return_pct": 3.045, "pct_of_2026_level": 0.26},
+    "S_08": {"nominal_dollars": 2.4923, "log_return_pct": 8.507, "pct_of_2026_level": 2.3},
+    "S_03": {"nominal_points": 3.7604, "log_return_pct": 14.977},
+    "S_05": {"nominal_points": 0.1091, "log_return_pct": 3.78},
+    "S_07": {"nominal_points": 25522.48, "log_return_pct": 6.422}
+  },
+  "november_2026": [
+    {"week": "2026-09-25", "v1_0": {"state": "QUIET", "breadth": 1}, "v1_1": {"state": "QUIET", "breadth": 1}},
+    {"week": "2026-10-09", "v1_0": {"state": "QUIET", "breadth": 1}, "v1_1": {"state": "QUIET", "breadth": 0}},
+    {"week": "2026-10-16", "v1_0": {"state": "WATCH", "breadth": 3}, "v1_1": {"state": "QUIET", "breadth": 1}},
+    {"week": "2026-11-06", "v1_0": {"state": "ALARM", "breadth": 4}, "v1_1": {"state": "WATCH", "breadth": 3}},
+    {"week": "2026-11-20", "v1_0": {"state": "ALARM", "breadth": 4}, "v1_1": {"state": "WATCH", "breadth": 3}},
+    {"week": "2026-11-27", "v1_0": {"state": "ALARM", "breadth": 2}, "v1_1": {"state": "WATCH", "breadth": 1}}
+  ],
+  "historical_impact": {
+    "v1_0": {"catches": 7, "early": 4, "synchronous": 3, "false_alarms_per_year": 0.877, "verdict": "PASS"},
+    "v1_1": {"catches": 6, "early": 3, "synchronous": 3, "false_alarms_per_year": 0.419, "verdict": "PASS"},
+    "anchor_changes": {
+      "COVID_2020": "hit -> miss",
+      "UKRAINE_2022": "lead +27 -> +13"
+    }
+  },
+  "conclusion": "v1.0 nominal sigma is not scale-invariant; the November ALARM is withdrawn (WATCH under v1.1); the historical 7/8 was inflated; v1.1 keeps rule/thresholds and changes conditioning only."
+}

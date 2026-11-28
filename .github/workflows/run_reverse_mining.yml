@@ -65,6 +65,9 @@ jobs:
       - name: Run Breadth Consensus Engine
         run: python -m production.breadth_engine
 
+      - name: Run Breadth Consensus Engine v1.1 (scale-invariant)
+        run: python -m production.breadth_engine_v11
+
       - name: Build blind matrix (cutoff 2026-09-25)
         run: python scripts/build_blind_matrix.py
 
