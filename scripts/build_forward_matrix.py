@@ -92,11 +92,16 @@ def main() -> int:
         oil_note = "FRED DCOILBRENTEU"
         oil_scale = 1.0
     else:
+        # Additive splice: preserves dollar changes exactly (a multiplicative
+        # scale would inflate the z-scores of the oil column by ~11%).
         boundary_spot = float(frozen.loc[boundary, "S_08"])
         boundary_fut = float(futures_oil.loc[:boundary].iloc[-1])
-        oil_scale = boundary_spot / boundary_fut
-        oil_source = futures_oil * oil_scale
-        oil_note = f"Yahoo BZ=F scaled x{oil_scale:.5f} to the frozen 2026-09-25 level"
+        oil_scale = 1.0
+        oil_source = futures_oil + (boundary_spot - boundary_fut)
+        oil_note = (
+            "Yahoo BZ=F additively spliced: level shifted by "
+            f"{boundary_spot - boundary_fut:+.4f} to match the frozen 2026-09-25 level"
+        )
 
     columns = {
         "S_01": (spx, 0),
@@ -130,12 +135,40 @@ def main() -> int:
 
     combined.index.name = "date"
     combined.to_csv(OUTPUT)
+
+    # Provenance: last raw observation per column at build time.
+    provenance = {}
+    for column, (source, lag) in columns.items():
+        provenance[column] = {
+            "last_raw_observation": source.index[-1].strftime("%Y-%m-%d"),
+            "last_raw_value": round(float(source.iloc[-1]), 4),
+            "availability_shift_days": lag,
+            "oil_note": oil_note if column == "S_08" else None,
+        }
+    (ROOT / "results" / "forward_data_sources_2026_11_28.json").write_text(
+        json.dumps(
+            {
+                "frozen_matrix_last_row": boundary.strftime("%Y-%m-%d"),
+                "new_rows": int(len(new_index)),
+                "oil_note": oil_note,
+                "columns": provenance,
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
     print(
         f"[forward] rows={len(combined)} new={len(new_index)} "
         f"range={combined.index.min().date()}..{combined.index.max().date()} -> {OUTPUT}"
     )
     print(f"[forward] oil source: {oil_note}")
     print(f"[forward] boundary diffs vs frozen: {boundary_diff}")
+    for column, info in provenance.items():
+        print(
+            f"[forward] {column}: last raw {info['last_raw_observation']} "
+            f"= {info['last_raw_value']} (+{info['availability_shift_days']}d availability)"
+        )
     return 0
 
 

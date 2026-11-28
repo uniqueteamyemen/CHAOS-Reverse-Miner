@@ -102,7 +102,7 @@ As of: `2026-11-27` (forward-shadow: True)
 
 Stressed layers this week: S_02, S_08.
 
-Last eight weekly breadth readings: [2, 3, 1, 1, 4, 1, 4, 2].
+Last eight weekly breadth readings: [1, 3, 1, 1, 4, 1, 4, 2].
 
 ## Frequency guard
 

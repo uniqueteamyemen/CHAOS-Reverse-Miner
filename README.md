@@ -379,7 +379,7 @@ same pre-2005 calibration and the same config hash `268d6b6b…`:
 |---|---|---|---|
 | 2026-09-25 | 1/8 | QUIET | S_08 |
 | 2026-10-02 | 0/8 | QUIET | - |
-| 2026-10-09 | 2/8 | QUIET | S_02, S_08 |
+| 2026-10-09 | 1/8 | QUIET | S_02 |
 | 2026-10-16 | 3/8 | WATCH | S_01, S_03, S_08 |
 | 2026-10-23 | 1/8 | WATCH | S_08 |
 | 2026-10-30 | 1/8 | QUIET | S_01 |
@@ -393,9 +393,21 @@ real out-of-sample signal; it is reported mechanically, not interpreted as a
 crisis. The state is still ALARM on 2026-11-27 only because the rule requires
 two calm weeks to clear.
 
-Data note: FRED `DCOILBRENTEU` was unreachable, so the new oil rows use Yahoo
-`BZ=F` spliced multiplicatively (×1.11206) to the frozen 2026-09-25 level; the
-splice is disclosed and the boundary diff is exactly zero for all eight columns.
+Data notes (all disclosed in `results/forward_data_sources_2026_11_28.json`):
+
+- FRED `DCOILBRENTEU` was unreachable, so new oil rows use Yahoo `BZ=F`
+  **additively spliced** (level shifted +11.69 to the frozen 2026-09-25 value).
+  An additive splice preserves dollar changes exactly; the earlier
+  multiplicative splice inflated S_08 z-scores by ~11% and was corrected.
+- FRED itself was unreachable, so the last raw observation per column is
+  `S_03` 2026-11-26, `S_04` 2026-11-25, `S_05` 2026-11-24, `S_06` 2026-11-20,
+  `S_07` 2026-11-21 (weekly series carry their Thursday availability shift);
+  the final days are causal forward-fill, not fresh prints.
+- Frozen matrix integrity: the working file's CRLF-normalized SHA-256 equals the
+  git HEAD blob (`76808dac…`), and the forward file's shared history is
+  bit-identical (max abs diff 0.0). Only 45 rows were appended.
+- The engine's `PASS` refers to the historical anchors and false-alarm gate; it
+  is not evidence about the November 2026 signal.
 
 ## 9. Reproduce locally
 

@@ -1,0 +1,55 @@
+{
+  "frozen_matrix_last_row": "2026-09-25",
+  "new_rows": 45,
+  "oil_note": "Yahoo BZ=F additively spliced: level shifted by +11.6900 to match the frozen 2026-09-25 level",
+  "columns": {
+    "S_01": {
+      "last_raw_observation": "2026-11-27",
+      "last_raw_value": 7297.4902,
+      "availability_shift_days": 0,
+      "oil_note": null
+    },
+    "S_02": {
+      "last_raw_observation": "2026-11-27",
+      "last_raw_value": 3639.6001,
+      "availability_shift_days": 0,
+      "oil_note": null
+    },
+    "S_03": {
+      "last_raw_observation": "2026-11-26",
+      "last_raw_value": 26.8,
+      "availability_shift_days": 0,
+      "oil_note": null
+    },
+    "S_04": {
+      "last_raw_observation": "2026-11-25",
+      "last_raw_value": 0.24,
+      "availability_shift_days": 0,
+      "oil_note": null
+    },
+    "S_05": {
+      "last_raw_observation": "2026-11-24",
+      "last_raw_value": 1.61,
+      "availability_shift_days": 0,
+      "oil_note": null
+    },
+    "S_06": {
+      "last_raw_observation": "2026-11-20",
+      "last_raw_value": -0.444,
+      "availability_shift_days": 4,
+      "oil_note": null
+    },
+    "S_07": {
+      "last_raw_observation": "2026-11-21",
+      "last_raw_value": 189000.0,
+      "availability_shift_days": 4,
+      "oil_note": null
+    },
+    "S_08": {
+      "last_raw_observation": "2026-11-27",
+      "last_raw_value": 107.13,
+      "availability_shift_days": 0,
+      "oil_note": "Yahoo BZ=F additively spliced: level shifted by +11.6900 to match the frozen 2026-09-25 level"
+    }
+  }
+}
