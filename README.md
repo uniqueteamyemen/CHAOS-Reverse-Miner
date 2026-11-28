@@ -45,6 +45,8 @@ CHAOS-Reverse-Miner/
 │   ├── c5_cross_layer_miner.py # 8-layer backward signature + forward replay
 │   ├── c5_v2_optimizer.py      # daily-grid K/weight sweep across nine stations
 │   ├── chaos_engine_v2.py      # C6 hierarchical radar (MACRO_CRISIS + FAST_SHOCK)
+│   ├── breadth_engine.py       # production breadth-consensus detector
+│   └── breadth_config.json     # pinned breadth thresholds and directions
 │   └── blind_break_detector.py # anonymous S_01..S_08 structural-break detector
 ├── scripts/
 │   └── build_blind_matrix.py   # strict-cutoff anonymised matrix builder
@@ -71,7 +73,9 @@ CHAOS-Reverse-Miner/
     ├── c6_hierarchical_radar_report.md
     ├── live_engine_v2_state.json
     ├── blind_test_2026_09_25_report.md
-    └── blind_test_2026_09_25.json
+    ├── blind_test_2026_09_25.json
+    ├── breadth_engine_report.md
+    └── breadth_engine_state.json
 ```
 
 ## 3. Data and anchors
@@ -334,6 +338,32 @@ to 25 September) and a long July stress window in `S_02`. The conditional
 October-December reading stays "localised stress" with `S_04`, `S_08` and `S_05`
 as candidates - explicitly not a probability forecast.
 
+### 8.2.4 Breadth Consensus Engine (the production detector)
+
+The simplest rule in the repository is also the only one that passes a
+practical gate: **count how many of the eight anonymous layers are beyond 1.5σ
+in their own stress direction, once a week; 4 of 8 is an ALARM, 3 is WATCH.**
+
+- Config: `production/breadth_config.json` (SHA-256
+  `268d6b6b…`), every parameter pinned.
+- Frozen pre-2005 mean/std for scaling; nothing re-fitted.
+- Weekly cadence supplies persistence; the majority rule suppresses
+  single-layer spikes; no covariance inversion.
+
+| Anchor | Result | Alarm date |
+|---|---|---|
+| NBER_2007 | hit | 2007-11-09 |
+| GFC_2008 | hit | 2008-09-19 |
+| EURO_DEBT_2011 | hit | 2011-07-29 |
+| OIL_DECLINE_2014 | miss (anchor at the peak) | - |
+| HY_ENERGY_2015 | hit | 2015-12-11 |
+| COVID_2020 | hit | 2020-01-31 |
+| UKRAINE_2022 | hit | 2022-01-28 |
+| SVB_2023 | hit | 2023-03-10 |
+
+**7/8 anchors caught, 1.04 false alarms/year over 26 years, gate PASS
+(≥6/8 and ≤2/year).** Live state at 2026-09-25: **QUIET**, breadth 1/8.
+
 ## 9. Reproduce locally
 
 ```bash
@@ -350,6 +380,7 @@ python -m production.audit_v1
 python -m core.c5_cross_layer_miner
 python -m core.c5_v2_optimizer
 python -m production.chaos_engine_v2
+python -m production.breadth_engine
 python scripts/build_blind_matrix.py
 python -m core.blind_break_detector
 ```
@@ -391,5 +422,6 @@ upload → commit changed `results/` back to `main` with `[skip ci]`.
 | C5 eight-layer backward signature | K=6/8, 4-week window; 1/3 cold catches |
 | C5 v2 daily-grid signature | 9/9 stations, 15 d mean lead, 13.44 alarms/year (in-sample) |
 | C6 hierarchical radar | 9/9, 9.62 episodes/year; live QUIET; macro latch release active |
+| **Breadth Consensus Engine** | **7/8 anchors, 1.04 alarms/year, gate PASS, live QUIET** |
 | Blind structural-break test | frozen 2026-09-25 matrix (gold/oil verified); co-fracture 0, tension S_04/S_05 |
 | GitHub daily schedule | configured, 0 schedule events - under observation |

@@ -1,0 +1,167 @@
+{
+  "config": {
+    "absolute_move": [
+      "S_08"
+    ],
+    "acceptance": {
+      "anchors_total": 8,
+      "max_false_alarms_per_year": 2.0,
+      "min_catches": 6
+    },
+    "calibration": "pre-2005 mean/std of weekly changes, frozen",
+    "directions": {
+      "S_01": -1,
+      "S_02": 1,
+      "S_03": 1,
+      "S_04": -1,
+      "S_05": 1,
+      "S_06": 1,
+      "S_07": 1,
+      "S_08": 1
+    },
+    "frequency": "W-FRI",
+    "matrix": "data/blind_matrix_2026_09_25.csv",
+    "provenance": {
+      "rule": "breadth consensus: at least k of 8 layers beyond stress_z in their stress direction",
+      "why": "systemic breaks are broad; weekly aggregation supplies persistence; frozen pre-2005 z removes regime drift"
+    },
+    "thresholds": {
+      "anchor_grace_days": 5,
+      "anchor_lead_days": 30,
+      "episode_cooldown_weeks": 6,
+      "exit_weeks": 2,
+      "k_of_8": 4,
+      "stress_z": 1.5,
+      "watch_breadth": 3
+    },
+    "version": "1.0.0"
+  },
+  "config_sha256": "268d6b6bda5c6b6b9e16a8b9be108ac6a1d8841b142f464cc97898be79885e21",
+  "engine": "CHAOS-Reverse-Miner/breadth-engine-v1",
+  "evaluation": {
+    "anchors": [
+      {
+        "alarm_date": "2007-11-09",
+        "anchor": "NBER_2007",
+        "anchor_date": "2007-12-01",
+        "caught": true,
+        "state_at_anchor": "ALARM"
+      },
+      {
+        "alarm_date": "2008-09-19",
+        "anchor": "GFC_2008",
+        "anchor_date": "2008-09-15",
+        "caught": true,
+        "state_at_anchor": "QUIET"
+      },
+      {
+        "alarm_date": "2011-07-29",
+        "anchor": "EURO_DEBT_2011",
+        "anchor_date": "2011-08-05",
+        "caught": true,
+        "state_at_anchor": "ALARM"
+      },
+      {
+        "alarm_date": null,
+        "anchor": "OIL_DECLINE_2014",
+        "anchor_date": "2014-06-01",
+        "caught": false,
+        "state_at_anchor": "QUIET"
+      },
+      {
+        "alarm_date": "2015-12-11",
+        "anchor": "HY_ENERGY_2015",
+        "anchor_date": "2015-12-11",
+        "caught": true,
+        "state_at_anchor": "ALARM"
+      },
+      {
+        "alarm_date": "2020-01-31",
+        "anchor": "COVID_2020",
+        "anchor_date": "2020-02-01",
+        "caught": true,
+        "state_at_anchor": "ALARM"
+      },
+      {
+        "alarm_date": "2022-01-28",
+        "anchor": "UKRAINE_2022",
+        "anchor_date": "2022-02-24",
+        "caught": true,
+        "state_at_anchor": "ALARM"
+      },
+      {
+        "alarm_date": "2023-03-10",
+        "anchor": "SVB_2023",
+        "anchor_date": "2023-03-10",
+        "caught": true,
+        "state_at_anchor": "ALARM"
+      }
+    ],
+    "anchors_total": 8,
+    "catches": 7,
+    "episodes": [
+      "2001-03-16",
+      "2001-09-21",
+      "2007-07-27",
+      "2007-10-19",
+      "2007-11-30",
+      "2008-02-08",
+      "2008-09-19",
+      "2008-10-31",
+      "2009-02-13",
+      "2009-03-27",
+      "2010-01-22",
+      "2010-05-07",
+      "2010-08-13",
+      "2011-07-29",
+      "2011-09-09",
+      "2012-05-18",
+      "2014-12-12",
+      "2015-08-21",
+      "2015-12-11",
+      "2016-11-04",
+      "2018-03-23",
+      "2018-10-12",
+      "2018-12-07",
+      "2020-01-31",
+      "2020-03-13",
+      "2020-05-15",
+      "2021-11-26",
+      "2022-01-21",
+      "2022-03-04",
+      "2022-04-15",
+      "2022-05-27",
+      "2022-09-30",
+      "2023-03-10",
+      "2023-08-04",
+      "2024-08-02",
+      "2025-04-04",
+      "2026-03-06"
+    ],
+    "false_alarms": 27,
+    "false_alarms_per_year": 1.036,
+    "verdict": "PASS",
+    "years": 26.06
+  },
+  "generated_at_utc": "2026-11-28T16:47:35+00:00",
+  "live": {
+    "as_of": "2026-09-25",
+    "breadth": 1,
+    "breadth_required_for_alarm": 4,
+    "last_8_weeks_breadth": [
+      2,
+      2,
+      3,
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "layers_total": 8,
+    "state": "QUIET",
+    "stressed_layers": [
+      "S_08"
+    ]
+  }
+}

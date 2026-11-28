@@ -1,0 +1,52 @@
+{
+  "cutoff_snapshot": {
+    "as_of": "2026-09-25",
+    "rebound_guard_active": false,
+    "ssi": 1.2,
+    "ssi_last60_max": 2.2,
+    "ssi_last60_mean": 1.4,
+    "state": "TENSION"
+  },
+  "engine": "CHAOS-Reverse-Miner/stress-features-r1",
+  "evaluation": {
+    "catch_count": 5,
+    "catches": [
+      "NBER_2007",
+      "GFC_2008",
+      "EURO_DEBT_2011",
+      "UKRAINE_2022",
+      "SVB_2023"
+    ],
+    "false_alarms": 389,
+    "false_alarms_per_year": 14.921,
+    "years": 26.07
+  },
+  "generated_at_utc": "2026-11-28T16:42:52+00:00",
+  "guardrails": {
+    "cold_benchmark": "2026-09-25",
+    "frequency_split": "Mahalanobis/AR on 6 daily columns (5-day returns); CUSUM on all 8",
+    "recovery_bounce_guard": "halve M and AR when equity > +1z and fear/credit falling",
+    "weights": {
+      "absorption_ratio": 0.35,
+      "mahalanobis": 0.4,
+      "residual_cusum": 0.25
+    }
+  },
+  "state_at_anchors": {
+    "DOTCOM_2000": null,
+    "EURO_DEBT_2011": "BREAK",
+    "GFC_2008": "BREAK",
+    "HY_ENERGY_2015": "NORMAL",
+    "LTCM_1998": null,
+    "NBER_2007": "BREAK",
+    "NBER_2020": "NORMAL",
+    "SVB_2023": "BREAK",
+    "UKRAINE_2022": "NORMAL"
+  },
+  "state_machine": {
+    "break_at": 1.212,
+    "calibration": "pre-2005 SSI quantiles (90th / 98th)",
+    "rearm_days": 5,
+    "tension_at": 0.806
+  }
+}
