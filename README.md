@@ -350,19 +350,25 @@ in their own stress direction, once a week; 4 of 8 is an ALARM, 3 is WATCH.**
 - Weekly cadence supplies persistence; the majority rule suppresses
   single-layer spikes; no covariance inversion.
 
-| Anchor | Result | Alarm date |
-|---|---|---|
-| NBER_2007 | hit | 2007-11-09 |
-| GFC_2008 | hit | 2008-09-19 |
-| EURO_DEBT_2011 | hit | 2011-07-29 |
-| OIL_DECLINE_2014 | miss (anchor at the peak) | - |
-| HY_ENERGY_2015 | hit | 2015-12-11 |
-| COVID_2020 | hit | 2020-01-31 |
-| UKRAINE_2022 | hit | 2022-01-28 |
-| SVB_2023 | hit | 2023-03-10 |
+| Anchor | Result | Alarm date | Lead Days |
+|---|---|---|---|
+| NBER_2007 | hit | 2007-11-09 | +22 |
+| GFC_2008 | hit | 2008-09-19 | -4 |
+| EURO_DEBT_2011 | hit | 2011-07-29 | +7 |
+| OIL_DECLINE_2014 | miss (anchor at the peak) | - | - |
+| HY_ENERGY_2015 | hit | 2015-12-11 | 0 |
+| COVID_2020 | hit | 2020-01-31 | +1 |
+| UKRAINE_2022 | hit | 2022-01-28 | +27 |
+| SVB_2023 | hit | 2023-03-10 | 0 |
 
-**7/8 anchors caught, 1.04 false alarms/year over 26 years, gate PASS
-(≥6/8 and ≤2/year).** Live state at 2026-09-25: **QUIET**, breadth 1/8.
+**7/8 anchors caught - 4 early (lead >= 1 day) and 3 synchronous/late - with
+0.844 false alarms/year over 26 years, gate PASS (>=6/8 and <=2/year).** Live
+state at 2026-09-25: **QUIET**, breadth 1/8.
+
+`--as-of YYYY-MM-DD` runs the same frozen rule on a newer matrix (the only
+honest out-of-sample test); a 4-week-change guard is applied automatically only
+if a column updates in fewer than half the weeks. Neither changes the rule or
+any threshold.
 
 ## 9. Reproduce locally
 

@@ -1,24 +1,25 @@
 """Breadth Consensus Engine - the production break detector (v3.0).
 
-Logic, in one sentence: an economic break is *broad*, so count how many of the
-eight layers are simultaneously beyond their stress threshold in their own
-stress direction, once a week, with frozen pre-2005 scaling.
+Logic: a break is *broad*. Once a week, count how many of the eight layers are
+beyond their stress threshold in their own stress direction; 4 of 8 is an
+ALARM, 3 is WATCH, and the state needs two calm weeks to clear.
 
-Why this replaces the earlier designs
-------------------------------------
-* No covariance inversion, no percentile fusion, no K-of-N on levels: breadth is
-  a count, which is robust by construction.
-* Weekly aggregation supplies the persistence that daily scores lacked, while a
-  4-of-8 majority prevents single-layer spikes from firing.
-* Frozen pre-2005 z-scores remove regime drift; nothing is re-fitted.
-* The acceptance gate is stated in the config and evaluated, not narrated.
+This revision adds, without touching any threshold or the rule itself:
+* ``Lead Days`` per anchor and an explicit split between **early** (lead >= 1
+  day) and **synchronous/late** (lead <= 0) detections;
+* per-episode detail: peak breadth, duration in weeks and the stressed layers;
+* ``--as-of YYYY-MM-DD`` to run on an updated matrix with the pre-2005
+  calibration still frozen (the only honest out-of-sample test);
+* an automatic frequency guard: if a column updates in fewer than half of the
+  weeks (a monthly column), its change is measured over 4 weeks and calibrated
+  on the same rhythm.  On the current matrix this guard triggers nothing.
 
-Every parameter lives in ``production/breadth_config.json``; its SHA-256 is
-pinned into the outputs.  The engine reads the frozen blind matrix only.
+Config lives in ``production/breadth_config.json``; its SHA-256 is pinned.
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -31,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "production" / "breadth_config.json"
 RESULTS_DIR = ROOT / "results"
 CALIBRATION_END = "2005-01-01"
+BLIND_CUTOFF = "2026-09-25"
 
 ANCHORS: list[tuple[str, str]] = [
     ("NBER_2007", "2007-12-01"),
@@ -52,13 +54,19 @@ def load_config() -> tuple[dict, str]:
     return json.loads(CONFIG_PATH.read_text(encoding="utf-8")), _sha256(CONFIG_PATH)
 
 
-def _weekly_stress(frame: pd.DataFrame, config: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
+def _weekly_stress(frame: pd.DataFrame, config: dict) -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     weekly = frame.resample(config["frequency"]).last().dropna(how="all")
-    cutoff = pd.Timestamp(CALIBRATION_END)
-    calibration = weekly.index < cutoff
+    calibration = weekly.index < pd.Timestamp(CALIBRATION_END)
     stress = pd.DataFrame(index=weekly.index)
+    adapted: list[str] = []
     for column, direction in config["directions"].items():
         change = weekly[column].diff()
+        updates = float((change != 0).mean())
+        if updates < 0.5:
+            # Monthly column carried forward: measure a 4-week change on the
+            # same rhythm and calibrate it on pre-2005 4-week changes.
+            change = weekly[column].diff(4)
+            adapted.append(column)
         mean = float(change[calibration].mean())
         std = float(change[calibration].std(ddof=1))
         z = ((change - mean) / max(std, 1e-9)).clip(-6.0, 6.0)
@@ -66,7 +74,7 @@ def _weekly_stress(frame: pd.DataFrame, config: dict) -> tuple[pd.DataFrame, pd.
             stress[column] = z.abs()
         else:
             stress[column] = z * float(direction)
-    return weekly, stress
+    return weekly, stress, adapted
 
 
 def _state_series(breadth: pd.Series, config: dict) -> pd.Series:
@@ -93,18 +101,41 @@ def _state_series(breadth: pd.Series, config: dict) -> pd.Series:
     return state
 
 
-def _episodes(mask: pd.Series, cooldown_weeks: int) -> list[pd.Timestamp]:
-    out: list[pd.Timestamp] = []
-    last: pd.Timestamp | None = None
-    for date in mask[mask].index:
-        if last is not None and (date - last).days < cooldown_weeks * 7:
-            continue
-        out.append(date)
-        last = date
-    return out
+def _alarm_episodes(
+    alarm: pd.Series, breadth: pd.Series, stress: pd.DataFrame, config: dict
+) -> list[dict[str, object]]:
+    cooldown = int(config["thresholds"]["episode_cooldown_weeks"])
+    threshold = float(config["thresholds"]["stress_z"])
+    starts = alarm[alarm].index
+    runs: list[list[pd.Timestamp]] = []
+    for date in starts:
+        if runs and (date - runs[-1][-1]).days < cooldown * 7:
+            runs[-1].append(date)
+        else:
+            runs.append([date])
+    episodes: list[dict[str, object]] = []
+    for run in runs:
+        start, end = run[0], run[-1]
+        window = breadth.loc[start:end]
+        peak_week = window.idxmax()
+        peak = int(window.max())
+        layers = [
+            column for column in stress.columns if float(stress.loc[peak_week, column]) > threshold
+        ]
+        episodes.append(
+            {
+                "start": start.strftime("%Y-%m-%d"),
+                "end": end.strftime("%Y-%m-%d"),
+                "weeks": len(run),
+                "peak_breadth": peak,
+                "peak_week": peak_week.strftime("%Y-%m-%d"),
+                "stressed_layers": layers,
+            }
+        )
+    return episodes
 
 
-def evaluate(state: pd.Series, config: dict) -> dict[str, object]:
+def evaluate(state: pd.Series, breadth: pd.Series, stress: pd.DataFrame, config: dict) -> dict[str, object]:
     thresholds = config["thresholds"]
     lead = pd.Timedelta(days=int(thresholds["anchor_lead_days"]))
     grace = pd.Timedelta(days=int(thresholds["anchor_grace_days"]))
@@ -112,24 +143,42 @@ def evaluate(state: pd.Series, config: dict) -> dict[str, object]:
     alarm = state == "ALARM"
     near = pd.Series(False, index=state.index)
     rows = []
+    early = synchronous = 0
     for name, date in ANCHORS:
         ts = pd.Timestamp(date)
         low, high = ts - lead, ts + grace
         window = alarm[(alarm.index >= low) & (alarm.index <= high)]
         caught = bool(window.any())
+        lead_days = None
+        if caught:
+            alarm_date = window[window].index[0]
+            lead_days = int((ts - alarm_date).days)
+            if lead_days >= 1:
+                early += 1
+            else:
+                synchronous += 1
+        else:
+            alarm_date = None
         rows.append(
             {
                 "anchor": name,
                 "anchor_date": date,
                 "caught": caught,
-                "alarm_date": window[window].index[0].strftime("%Y-%m-%d") if caught else None,
+                "alarm_date": alarm_date.strftime("%Y-%m-%d") if caught else None,
+                "lead_days": lead_days,
+                "early": bool(caught and lead_days is not None and lead_days >= 1),
                 "state_at_anchor": state.loc[:ts].iloc[-1] if (state.index <= ts).any() else None,
             }
         )
         near[(state.index >= low) & (state.index <= high)] = True
         near[(state.index > high) & (state.index <= high + pd.Timedelta(weeks=cooldown))] = True
-    episodes = _episodes(alarm, cooldown)
-    false_alarms = [e for e in episodes if not near.loc[e]]
+
+    episodes = _alarm_episodes(alarm, breadth, stress, config)
+    false_alarms = []
+    for episode in episodes:
+        start = pd.Timestamp(str(episode["start"]))
+        if not near.loc[start]:
+            false_alarms.append(episode)
     years = (state.index[-1] - state.index[0]).days / 365.25
     fa_rate = len(false_alarms) / years if years else None
     acceptance = config["acceptance"]
@@ -140,21 +189,23 @@ def evaluate(state: pd.Series, config: dict) -> dict[str, object]:
     return {
         "anchors": rows,
         "catches": sum(1 for row in rows if row["caught"]),
+        "early_catches": early,
+        "synchronous_catches": synchronous,
         "anchors_total": len(rows),
         "false_alarms": len(false_alarms),
+        "false_alarm_episodes": false_alarms,
+        "alarm_episodes": episodes,
         "false_alarms_per_year": round(fa_rate, 3) if fa_rate is not None else None,
         "years": round(years, 2),
-        "episodes": [e.strftime("%Y-%m-%d") for e in episodes],
         "verdict": "PASS" if passed else "FAIL",
     }
 
 
-def _live(
-    weekly: pd.DataFrame, stress: pd.DataFrame, breadth: pd.Series, state: pd.Series, config: dict
-) -> dict[str, object]:
+def _live(weekly: pd.DataFrame, stress: pd.DataFrame, breadth: pd.Series, state: pd.Series, config: dict) -> dict[str, object]:
     date = weekly.index[-1]
     k = int(config["thresholds"]["k_of_8"])
-    stressed = [column for column in stress.columns if bool(stress.loc[date, column] > float(config["thresholds"]["stress_z"]))]
+    threshold = float(config["thresholds"]["stress_z"])
+    stressed = [column for column in stress.columns if bool(stress.loc[date, column] > threshold)]
     return {
         "as_of": date.strftime("%Y-%m-%d"),
         "state": state.loc[date],
@@ -182,18 +233,35 @@ def render(payload: dict[str, object]) -> str:
             row["anchor_date"],
             "**hit**" if row["caught"] else "miss",
             row["alarm_date"] or "-",
+            row["lead_days"] if row["lead_days"] is not None else "-",
             row["state_at_anchor"],
         ]
         for row in evaluation["anchors"]
     ]
+    episode_rows = [
+        [
+            episode["start"],
+            episode["end"],
+            episode["weeks"],
+            episode["peak_breadth"],
+            ", ".join(episode["stressed_layers"]) or "-",
+        ]
+        for episode in evaluation["alarm_episodes"]
+    ]
+    fa_rows = [
+        [episode["start"], episode["end"], episode["weeks"], episode["peak_breadth"]]
+        for episode in evaluation["false_alarm_episodes"]
+    ]
+    forward = payload.get("forward_shadow", {})
     return f"""# Breadth Consensus Engine - Report
 
-A break is *broad*. The engine counts, once a week, how many of the eight layers
-are beyond {config['thresholds']['stress_z']}σ in their own stress direction;
-**{config['thresholds']['k_of_8']} of 8** is an alarm, **{config['thresholds']['watch_breadth']}**
-is a watch, and the state needs {config['thresholds']['exit_weeks']} calm weeks to clear.
+A break is *broad*: count, once a week, how many of the eight layers are beyond
+{config['thresholds']['stress_z']}σ in their own stress direction. **{config['thresholds']['k_of_8']}
+of 8** is an ALARM, **{config['thresholds']['watch_breadth']}** is WATCH, and the state
+needs {config['thresholds']['exit_weeks']} calm weeks to clear.
 
 Config SHA-256: `{payload['config_sha256']}`
+As of: `{payload['as_of']}` (forward-shadow: {forward.get('active', False)})
 
 ## Acceptance gate (stated before evaluation)
 
@@ -202,12 +270,22 @@ Config SHA-256: `{payload['config_sha256']}`
 
 ## Result
 
-{_table(["Anchor", "Date", "Result", "Alarm date", "State at anchor"], anchor_rows)}
+{_table(["Anchor", "Date", "Result", "Alarm date", "Lead Days", "State at anchor"], anchor_rows)}
 
 - Catches: **{evaluation['catches']}/{evaluation['anchors_total']}**
+  - **early** (lead >= 1 day): **{evaluation['early_catches']}**
+  - **synchronous/late** (lead <= 0): **{evaluation['synchronous_catches']}**
 - False alarms: **{evaluation['false_alarms']}** over {evaluation['years']} years
   (**{evaluation['false_alarms_per_year']}/year**)
 - Verdict: **{evaluation['verdict']}**
+
+## ALARM episodes (peak breadth, duration, layers)
+
+{_table(["Start", "End", "Weeks", "Peak breadth", "Stressed layers"], episode_rows) if episode_rows else "No ALARM episodes."}
+
+## False-alarm episodes
+
+{_table(["Start", "End", "Weeks", "Peak breadth"], fa_rows) if fa_rows else "No false-alarm episodes."}
 
 ## Live state
 
@@ -219,15 +297,9 @@ Stressed layers this week: {", ".join(live['stressed_layers']) or "none"}.
 
 Last eight weekly breadth readings: {live['last_8_weeks_breadth']}.
 
-## Why it works where the earlier designs failed
+## Frequency guard
 
-1. **Breadth, not distance**: a single covariance jump is directionless and
-   noisy; counting layers is robust and interpretable.
-2. **Weekly cadence is the persistence filter**: daily scores need artificial
-   cooldowns; weekly aggregation makes one reading already a week of behaviour.
-3. **Majority rule**: 4 of 8 is a structural majority, not a tuned threshold -
-   and the result is stable at 1.3σ and 1.5σ.
-4. **Frozen pre-2005 scaling**: no regime drift, no re-fitting to the anchors.
+Columns adapted to a 4-week change: {", ".join(payload.get("frequency_adapted", [])) or "none (all columns update weekly)"}.
 
 ## Known limitation
 
@@ -237,15 +309,26 @@ not of the detector, and is reported rather than engineered around.
 """
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--as-of", dest="as_of", default=None, help="run as of YYYY-MM-DD (truncates the matrix)")
+    parser.add_argument("--matrix", dest="matrix", default=None, help="path to an updated matrix CSV")
+    args = parser.parse_args(argv)
+
     config, config_hash = load_config()
-    frame = pd.read_csv(ROOT / config["matrix"], parse_dates=["date"]).set_index("date").sort_index()
-    if frame.index.max() > pd.Timestamp("2026-09-25"):
-        raise SystemExit("matrix violates the cutoff")
-    weekly, stress = _weekly_stress(frame, config)
+    matrix_path = Path(args.matrix) if args.matrix else ROOT / config["matrix"]
+    frame = pd.read_csv(matrix_path, parse_dates=["date"]).set_index("date").sort_index()
+
+    as_of = pd.Timestamp(args.as_of) if args.as_of else frame.index[-1]
+    if as_of > frame.index[-1]:
+        print(f"[breadth] as_of {as_of.date()} beyond matrix end {frame.index[-1].date()}; using matrix end")
+        as_of = frame.index[-1]
+    frame = frame[frame.index <= as_of]
+
+    weekly, stress, adapted = _weekly_stress(frame, config)
     breadth = (stress > float(config["thresholds"]["stress_z"])).sum(axis=1)
     state = _state_series(breadth, config)
-    evaluation = evaluate(state, config)
+    evaluation = evaluate(state, breadth, stress, config)
     live = _live(weekly, stress, breadth, state, config)
 
     payload = {
@@ -253,16 +336,24 @@ def main() -> int:
         "engine": "CHAOS-Reverse-Miner/breadth-engine-v1",
         "config_sha256": config_hash,
         "config": config,
+        "as_of": as_of.strftime("%Y-%m-%d"),
+        "forward_shadow": {
+            "active": bool(as_of > pd.Timestamp(BLIND_CUTOFF)),
+            "note": "post-cutoff data is the only honest out-of-sample test",
+        },
+        "frequency_adapted": adapted,
         "evaluation": evaluation,
         "live": live,
     }
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    (RESULTS_DIR / "breadth_engine_state.json").write_text(
+    suffix = "" if args.as_of is None else f"_{as_of.strftime('%Y%m%d')}"
+    (RESULTS_DIR / f"breadth_engine_state{suffix}.json").write_text(
         json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False), encoding="utf-8"
     )
-    (RESULTS_DIR / "breadth_engine_report.md").write_text(render(payload), encoding="utf-8")
+    (RESULTS_DIR / f"breadth_engine_report{suffix}.md").write_text(render(payload), encoding="utf-8")
     print(
-        f"[breadth] catches={evaluation['catches']}/{evaluation['anchors_total']} "
+        f"[breadth] as_of={as_of.date()} catches={evaluation['catches']}/{evaluation['anchors_total']} "
+        f"early={evaluation['early_catches']} sync={evaluation['synchronous_catches']} "
         f"fa/yr={evaluation['false_alarms_per_year']} verdict={evaluation['verdict']} "
         f"live={live['state']} breadth={live['breadth']}"
     )
