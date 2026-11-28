@@ -370,6 +370,33 @@ honest out-of-sample test); a 4-week-change guard is applied automatically only
 if a column updates in fewer than half the weeks. Neither changes the rule or
 any threshold.
 
+### 8.2.5 Forward shadow run (2026-09-26 to 2026-11-28)
+
+The locked rule was run on genuinely new data (frozen history + real rows),
+same pre-2005 calibration and the same config hash `268d6b6b…`:
+
+| Week (Fri) | Breadth | State | Stressed layers |
+|---|---|---|---|
+| 2026-09-25 | 1/8 | QUIET | S_08 |
+| 2026-10-02 | 0/8 | QUIET | - |
+| 2026-10-09 | 2/8 | QUIET | S_02, S_08 |
+| 2026-10-16 | 3/8 | WATCH | S_01, S_03, S_08 |
+| 2026-10-23 | 1/8 | WATCH | S_08 |
+| 2026-10-30 | 1/8 | QUIET | S_01 |
+| 2026-11-06 | 4/8 | **ALARM** | S_01, S_02, S_03, S_08 |
+| 2026-11-13 | 1/8 | ALARM (clearing) | S_08 |
+| 2026-11-20 | 4/8 | ALARM | S_01, S_03, S_05, S_08 |
+| 2026-11-27 | 2/8 | ALARM (clearing) | S_02, S_08 |
+
+Two ALARM weeks fired in November 2026 (4/8 breadth each). This is the first
+real out-of-sample signal; it is reported mechanically, not interpreted as a
+crisis. The state is still ALARM on 2026-11-27 only because the rule requires
+two calm weeks to clear.
+
+Data note: FRED `DCOILBRENTEU` was unreachable, so the new oil rows use Yahoo
+`BZ=F` spliced multiplicatively (×1.11206) to the frozen 2026-09-25 level; the
+splice is disclosed and the boundary diff is exactly zero for all eight columns.
+
 ## 9. Reproduce locally
 
 ```bash
