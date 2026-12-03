@@ -30,16 +30,16 @@
 |---|---|---|---|---|
 | weighted >= 4, 10d window | 9/9 | 15.0 | 493 | 13.437 |
 | K=3 of 8, 10d window | 9/9 | 15.0 | 497 | 13.546 |
-| weighted >= 5, 20d window | 9/9 | 15.8 | 550 | 14.99 |
-| K=4 of 8, 20d window | 9/9 | 15.8 | 551 | 15.018 |
+| weighted >= 5, 20d window | 9/9 | 15.8 | 551 | 15.018 |
+| K=4 of 8, 20d window | 9/9 | 15.8 | 552 | 15.045 |
 | weighted >= 3, 10d window | 9/9 | 16.9 | 586 | 15.972 |
-| weighted >= 4, 20d window | 9/9 | 16.9 | 646 | 17.607 |
-| K=3 of 8, 20d window | 9/9 | 16.9 | 651 | 17.743 |
-| weighted >= 3, 20d window | 9/9 | 17.0 | 750 | 20.442 |
-| weighted >= 6, 10d window | 8/9 | 16.8 | 416 | 11.338 |
-| weighted >= 5, 10d window | 8/9 | 16.8 | 420 | 11.447 |
-| K=4 of 8, 10d window | 8/9 | 16.8 | 421 | 11.475 |
-| weighted >= 6, 20d window | 8/9 | 17.8 | 547 | 14.909 |
+| weighted >= 4, 20d window | 9/9 | 16.9 | 647 | 17.634 |
+| K=3 of 8, 20d window | 9/9 | 16.9 | 652 | 17.771 |
+| weighted >= 3, 20d window | 9/9 | 17.0 | 749 | 20.414 |
+| weighted >= 6, 10d window | 8/9 | 16.8 | 415 | 11.311 |
+| weighted >= 5, 10d window | 8/9 | 16.8 | 419 | 11.42 |
+| K=4 of 8, 10d window | 8/9 | 16.8 | 420 | 11.447 |
+| weighted >= 6, 20d window | 8/9 | 17.8 | 548 | 14.936 |
 
 ## Best signature (max recall)
 

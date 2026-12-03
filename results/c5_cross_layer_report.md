@@ -40,8 +40,8 @@ Signature frozen before this replay: K=6, window=4w.
 | SVB_BANKING_STRESS_2023 | 2023-03-10 | miss | None | None | 0/8 | - |
 
 Cold catches: **1/3**. False alarms:
-**22** over 21.69 years
-(1.014 per year).
+**21** over 21.69 years
+(0.968 per year).
 
 ### 2014-2015 credit test
 
@@ -58,7 +58,7 @@ the credit layer carried it is visible in the `layers_fired` column above.
 
 - The **credit layer did not fire** in the 2015 window; the catch came from financial conditions and oil. The credit layer therefore did not add information for this episode.
 
-- False alarms: 22 episodes in 21.69 years (1.014/year). This is comparable to the v1.0 budget but was not pre-registered for C5.
+- False alarms: 21 episodes in 21.69 years (0.968/year). This is comparable to the v1.0 budget but was not pre-registered for C5.
 
 No threshold was changed after seeing these results: the cold replay is a
 holdout, not a tuning set.

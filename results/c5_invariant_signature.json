@@ -146,8 +146,7 @@
       "2020-03-06",
       "2020-05-01",
       "2020-06-26",
-      "2020-08-21",
-      "2021-12-10"
+      "2020-08-21"
     ],
     "false_alarms": [
       "2005-02-04",
@@ -170,10 +169,9 @@
       "2020-03-06",
       "2020-05-01",
       "2020-06-26",
-      "2020-08-21",
-      "2021-12-10"
+      "2020-08-21"
     ],
-    "false_alarms_per_year": 1.014,
+    "false_alarms_per_year": 0.968,
     "years": 21.69
   },
   "forward_verdict": [
@@ -181,9 +179,9 @@
     "- **HY_ENERGY_CRUNCH_2015**: caught on 2015-10-02 (-10 weeks before the anchor). Layers active in the window: FIN_CONDITIONS, OIL.",
     "- **SVB_BANKING_STRESS_2023**: missed. Peak simultaneous layers in the 4-week window was 0/8 (needed 6); layers active: none.",
     "- The **credit layer did not fire** in the 2015 window; the catch came from financial conditions and oil. The credit layer therefore did not add information for this episode.",
-    "- False alarms: 22 episodes in 21.69 years (1.014/year). This is comparable to the v1.0 budget but was not pre-registered for C5."
+    "- False alarms: 21 episodes in 21.69 years (0.968/year). This is comparable to the v1.0 budget but was not pre-registered for C5."
   ],
-  "generated_at_utc": "2026-12-02T12:16:17+00:00",
+  "generated_at_utc": "2026-12-03T16:17:57+00:00",
   "layers": [
     {
       "feature": "trend_slope_z",

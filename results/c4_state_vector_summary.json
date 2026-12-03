@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-02T12:14:52+00:00",
+  "generated_at_utc": "2026-12-03T16:17:08+00:00",
   "engine": "CHAOS-Reverse-Miner/c4-precursor-miner",
   "anchors": 25,
   "pre_2005_anchors": 17,
@@ -148,7 +148,7 @@
       "cold_hits": 1,
       "cold_events": 1,
       "cold_fa": 8,
-      "cold_fa_per_1000": 6.999,
+      "cold_fa_per_1000": 6.993,
       "qualified": true
     },
     {
@@ -164,7 +164,7 @@
       "cold_hits": 1,
       "cold_events": 1,
       "cold_fa": 1,
-      "cold_fa_per_1000": 0.875,
+      "cold_fa_per_1000": 0.874,
       "qualified": false
     },
     {
@@ -180,7 +180,7 @@
       "cold_hits": 0,
       "cold_events": 1,
       "cold_fa": 1,
-      "cold_fa_per_1000": 0.875,
+      "cold_fa_per_1000": 0.874,
       "qualified": false
     },
     {
@@ -196,7 +196,7 @@
       "cold_hits": 1,
       "cold_events": 1,
       "cold_fa": 2,
-      "cold_fa_per_1000": 1.75,
+      "cold_fa_per_1000": 1.748,
       "qualified": false
     },
     {
@@ -373,7 +373,7 @@
       "cold_hits": 1,
       "cold_events": 1,
       "cold_fa": 15,
-      "cold_fa_per_1000": 13.123,
+      "cold_fa_per_1000": 13.112,
       "qualified": false
     },
     {
@@ -389,7 +389,7 @@
       "cold_hits": 1,
       "cold_events": 1,
       "cold_fa": 15,
-      "cold_fa_per_1000": 13.123,
+      "cold_fa_per_1000": 13.112,
       "qualified": false
     },
     {

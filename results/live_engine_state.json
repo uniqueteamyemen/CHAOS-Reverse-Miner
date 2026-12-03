@@ -1,9 +1,9 @@
 {
   "data_fingerprint": {
     "ICSA": {
-      "end": "2026-11-21",
-      "rows": 3125,
-      "sha256": "0de31121f29da6baa5378877086cdc450447fdbd2d6186059f586bf79543f25b",
+      "end": "2026-11-28",
+      "rows": 3126,
+      "sha256": "e58fd791469a4c359e0745b4a87f0310a12b615b430f0e0f7bace741707cb6bc",
       "start": "1967-01-07"
     },
     "PAYEMS": {
@@ -31,9 +31,9 @@
     "decision_month": "2026-10",
     "series": {
       "ICSA": {
-        "as_of": "2026-11-21",
+        "as_of": "2026-11-28",
         "fires": false,
-        "sahm_floor_displacement": 0.0038,
+        "sahm_floor_displacement": 0.0,
         "threshold": 0.358678
       },
       "PAYEMS": {

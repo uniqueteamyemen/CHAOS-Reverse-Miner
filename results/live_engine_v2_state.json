@@ -130,7 +130,7 @@
     },
     "filters": [
       {
-        "alarm_days_per_year": 93.79,
+        "alarm_days_per_year": 93.81,
         "catch_count": 9,
         "episodes": 290,
         "episodes_per_year": 7.904,
@@ -162,7 +162,7 @@
         "name": "cooldown 30d"
       },
       {
-        "alarm_days_per_year": 90.35,
+        "alarm_days_per_year": 90.38,
         "catch_count": 8,
         "episodes": 282,
         "episodes_per_year": 7.686,
@@ -170,10 +170,10 @@
         "name": "2-day persistence"
       },
       {
-        "alarm_days_per_year": 13.46,
+        "alarm_days_per_year": 13.49,
         "catch_count": 8,
-        "episodes": 276,
-        "episodes_per_year": 7.522,
+        "episodes": 277,
+        "episodes_per_year": 7.55,
         "mean_lead_days": 13.0,
         "name": "2-day persistence + cooldown 10d"
       },
@@ -186,7 +186,7 @@
         "name": "2-day persistence + cooldown 20d"
       },
       {
-        "alarm_days_per_year": 93.02,
+        "alarm_days_per_year": 93.05,
         "catch_count": 8,
         "episodes": 288,
         "episodes_per_year": 7.85,
@@ -202,40 +202,40 @@
         "name": "weighted>=4.5 + cooldown 20d"
       },
       {
-        "alarm_days_per_year": 80.89,
+        "alarm_days_per_year": 80.92,
         "catch_count": 8,
-        "episodes": 243,
-        "episodes_per_year": 6.623,
+        "episodes": 244,
+        "episodes_per_year": 6.65,
         "mean_lead_days": 16.8,
         "name": "weighted>=5.0"
       },
       {
-        "alarm_days_per_year": 6.62,
+        "alarm_days_per_year": 6.65,
         "catch_count": 6,
-        "episodes": 243,
-        "episodes_per_year": 6.623,
+        "episodes": 244,
+        "episodes_per_year": 6.65,
         "mean_lead_days": 10.2,
         "name": "weighted>=5.0 + cooldown 20d"
       },
       {
-        "alarm_days_per_year": 80.68,
+        "alarm_days_per_year": 80.7,
         "catch_count": 8,
-        "episodes": 243,
-        "episodes_per_year": 6.623,
+        "episodes": 244,
+        "episodes_per_year": 6.65,
         "mean_lead_days": 16.8,
         "name": "weighted>=5.5"
       },
       {
-        "alarm_days_per_year": 6.62,
+        "alarm_days_per_year": 6.65,
         "catch_count": 6,
-        "episodes": 243,
-        "episodes_per_year": 6.623,
+        "episodes": 244,
+        "episodes_per_year": 6.65,
         "mean_lead_days": 10.2,
         "name": "weighted>=5.5 + cooldown 20d"
       }
     ]
   },
-  "generated_at_utc": "2026-12-02T12:16:21+00:00",
+  "generated_at_utc": "2026-12-03T16:18:00+00:00",
   "live": {
     "as_of": "2026-09-11",
     "fast_shock": false,

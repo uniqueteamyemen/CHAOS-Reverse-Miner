@@ -1,6 +1,6 @@
 # Blind Holdout Report - CHAOS-Reverse-Miner v2.0
 
-Generated: `2026-12-02T12:15:24+00:00`
+Generated: `2026-12-03T16:17:27+00:00`
 
 Every number below is computed by `python -m stress_test.blind_validator` from
 the raw FRED bytes fingerprinted in section 2. Nothing is estimated.
@@ -28,7 +28,7 @@ the raw FRED bytes fingerprinted in section 2. Nothing is estimated.
 |---|---|---|---|---|
 | UNRATE | 1948-01-01 | 2026-10-01 | 945 | `fb669461abc34e00...` |
 | PAYEMS | 1939-01-01 | 2026-10-01 | 1054 | `968f9252d00246e2...` |
-| ICSA | 1967-01-07 | 2026-11-21 | 3125 | `0de31121f29da6ba...` |
+| ICSA | 1967-01-07 | 2026-11-28 | 3126 | `e58fd791469a4c35...` |
 | WCOILBRENTEU | 1987-05-15 | 2026-09-04 | 2052 | `72a5e568a787f6ba...` |
 
 ## 3. Frozen candidates (selected on pre-2005 only)
@@ -65,7 +65,7 @@ formula reach 5/6 without crying wolf?
 | CUSUM threshold | Cold catches | Cold false alarms | FA per 1000 |
 |---|---|---|---|
 | 2.0 | 5/6 | 192 | 52.4 |
-| 3.0 | 4/6 | 145 | 39.6 |
+| 3.0 | 4/6 | 145 | 39.5 |
 | 4.0 | 4/6 | 111 | 30.3 |
 | 6.0 | 4/6 | 73 | 19.9 |
 | 10.0 | 3/6 | 36 | 9.8 |
@@ -120,7 +120,6 @@ Current status: UNRATE: quiet (last 3 obs), PAYEMS: firing (last 3 obs), ICSA: q
 
 | Date | Transform value | Huber+ | CUSUM+ | Vol ratio | Accel z | Signal |
 |---|---|---|---|---|---|---|
-| 2026-09-05 | +0.00000 | 0.00 | 0.00 | 0.64 | 0.03 | - |
 | 2026-09-12 | -0.04445 | 0.00 | 0.00 | 0.69 | -0.69 | - |
 | 2026-09-19 | +0.00000 | 0.00 | 0.00 | 0.69 | 0.45 | - |
 | 2026-09-26 | +0.00504 | 0.00 | 0.00 | 0.43 | 0.31 | - |
@@ -131,7 +130,8 @@ Current status: UNRATE: quiet (last 3 obs), PAYEMS: firing (last 3 obs), ICSA: q
 | 2026-10-31 | -0.02073 | 0.00 | 0.00 | 0.30 | -0.26 | - |
 | 2026-11-07 | +0.05599 | 0.84 | 1.44 | 0.60 | 1.33 | - |
 | 2026-11-14 | +0.00000 | 0.34 | 1.19 | 0.60 | -0.38 | - |
-| 2026-11-21 | -0.06652 | 0.00 | 0.00 | 0.83 | -1.40 | - |
+| 2026-11-21 | -0.05599 | 0.00 | 0.00 | 0.78 | -1.20 | - |
+| 2026-11-28 | -0.05378 | 0.00 | 0.00 | 0.84 | -0.53 | - |
 
 ### WCOILBRENTEU
 
@@ -305,7 +305,6 @@ Weekly specialist: `CASCADE_HUBER_THEN_CUSUM(window=fast, lead=short, huber_thr=
 
 | Date | Transform | Huber+ | Huber- | CUSUM+ | CUSUM- | Vol | Accel | Signal |
 |---|---|---|---|---|---|---|---|---|
-| 2026-09-05 | +0.00000 | 0.00 | 0.00 | 6.19 | 1.40 | 0.60 | -0.03 | - |
 | 2026-09-12 | -0.04445 | 0.00 | 0.52 | 5.07 | 2.32 | 0.74 | -0.69 | - |
 | 2026-09-19 | +0.00000 | 0.00 | 0.07 | 4.92 | 2.27 | 0.44 | 0.39 | - |
 | 2026-09-26 | +0.00504 | 0.00 | 0.00 | 4.89 | 2.11 | 0.44 | 0.32 | - |
@@ -316,7 +315,8 @@ Weekly specialist: `CASCADE_HUBER_THEN_CUSUM(window=fast, lead=short, huber_thr=
 | 2026-10-31 | -0.02073 | 0.00 | 0.11 | 3.27 | 2.73 | 0.34 | -0.30 | - |
 | 2026-11-07 | +0.05599 | 0.84 | 0.00 | 4.63 | 1.16 | 0.68 | 1.48 | - |
 | 2026-11-14 | +0.00000 | 0.34 | 0.00 | 4.53 | 1.06 | 0.68 | -0.42 | - |
-| 2026-11-21 | -0.06652 | 0.00 | 0.84 | 2.69 | 2.70 | 0.91 | -1.53 | - |
+| 2026-11-21 | -0.05599 | 0.00 | 0.84 | 2.97 | 2.43 | 0.86 | -1.31 | - |
+| 2026-11-28 | -0.05378 | 0.00 | 1.69 | 1.46 | 3.74 | 0.94 | -0.58 | - |
 
 #### WCOILBRENTEU (quiet - last 3 obs)
 

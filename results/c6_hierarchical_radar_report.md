@@ -11,19 +11,19 @@ to clear the threshold two days running.
 
 | Filter | Catches | 2011 / 2015 / SVB | Episodes | Episodes/year | Alarm days/year | Mean lead (d) |
 |---|---|---|---|---|---|---|
-| base weighted>=4, 10d | 9/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015, SVB_BANKING_STRESS_2023 | 290 | 7.904 | 93.79 | 15.0 |
+| base weighted>=4, 10d | 9/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015, SVB_BANKING_STRESS_2023 | 290 | 7.904 | 93.81 | 15.0 |
 | cooldown 10d | 9/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015, SVB_BANKING_STRESS_2023 | 287 | 7.822 | 14.06 | 11.2 |
 | cooldown 20d | 8/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015, SVB_BANKING_STRESS_2023 | 290 | 7.904 | 7.9 | 5.8 |
 | cooldown 30d | 8/9 | EURO_DEBT_US_DOWNGRADE_2011, SVB_BANKING_STRESS_2023 | 215 | 5.86 | 5.86 | 6.8 |
-| 2-day persistence | 8/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 282 | 7.686 | 90.35 | 16.8 |
-| 2-day persistence + cooldown 10d | 8/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 276 | 7.522 | 13.46 | 13.0 |
+| 2-day persistence | 8/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 282 | 7.686 | 90.38 | 16.8 |
+| 2-day persistence + cooldown 10d | 8/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 277 | 7.55 | 13.49 | 13.0 |
 | 2-day persistence + cooldown 20d | 7/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 282 | 7.686 | 7.69 | 8.4 |
-| weighted>=4.5 | 8/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 288 | 7.85 | 93.02 | 16.9 |
+| weighted>=4.5 | 8/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 288 | 7.85 | 93.05 | 16.9 |
 | weighted>=4.5 + cooldown 20d | 7/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 288 | 7.85 | 7.85 | 6.6 |
-| weighted>=5.0 | 8/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 243 | 6.623 | 80.89 | 16.8 |
-| weighted>=5.0 + cooldown 20d | 6/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 243 | 6.623 | 6.62 | 10.2 |
-| weighted>=5.5 | 8/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 243 | 6.623 | 80.68 | 16.8 |
-| weighted>=5.5 + cooldown 20d | 6/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 243 | 6.623 | 6.62 | 10.2 |
+| weighted>=5.0 | 8/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 244 | 6.65 | 80.92 | 16.8 |
+| weighted>=5.0 + cooldown 20d | 6/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 244 | 6.65 | 6.65 | 10.2 |
+| weighted>=5.5 | 8/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 244 | 6.65 | 80.7 | 16.8 |
+| weighted>=5.5 + cooldown 20d | 6/9 | EURO_DEBT_US_DOWNGRADE_2011, HY_ENERGY_CRUNCH_2015 | 244 | 6.65 | 6.65 | 10.2 |
 
 The C5 v2 number (13.44/year) merged alarms with a 10-day gap; these rows merge
 at 20 days as specified, so part of the drop is a **counting change**, not noise
@@ -83,6 +83,7 @@ Priority: MACRO_CRISIS > FAST_SHOCK > QUIET.
 | FAST_SHOCK | 2000-04-24 | 2000-04-24 | 1 |
 | FAST_SHOCK | 2000-05-04 | 2000-05-04 | 1 |
 | FAST_SHOCK | 2000-05-15 | 2000-05-15 | 1 |
+| FAST_SHOCK | 2000-05-25 | 2000-05-25 | 1 |
 | MACRO_CRISIS | 2000-09-01 | 2000-09-29 | 21 |
 | FAST_SHOCK | 2001-02-12 | 2001-02-12 | 1 |
 | FAST_SHOCK | 2001-02-22 | 2001-02-22 | 1 |
@@ -344,10 +345,9 @@ Priority: MACRO_CRISIS > FAST_SHOCK > QUIET.
 | FAST_SHOCK | 2021-09-21 | 2021-09-21 | 1 |
 | FAST_SHOCK | 2021-10-01 | 2021-10-01 | 1 |
 | FAST_SHOCK | 2021-10-11 | 2021-10-11 | 1 |
-| FAST_SHOCK | 2021-11-22 | 2021-11-22 | 1 |
-| FAST_SHOCK | 2021-12-02 | 2021-12-02 | 1 |
-| FAST_SHOCK | 2021-12-13 | 2021-12-13 | 1 |
-| FAST_SHOCK | 2021-12-23 | 2021-12-23 | 1 |
+| FAST_SHOCK | 2021-11-29 | 2021-11-29 | 1 |
+| FAST_SHOCK | 2021-12-09 | 2021-12-09 | 1 |
+| FAST_SHOCK | 2021-12-20 | 2021-12-20 | 1 |
 | FAST_SHOCK | 2022-01-20 | 2022-01-20 | 1 |
 | FAST_SHOCK | 2022-01-31 | 2022-01-31 | 1 |
 | FAST_SHOCK | 2022-02-10 | 2022-02-10 | 1 |

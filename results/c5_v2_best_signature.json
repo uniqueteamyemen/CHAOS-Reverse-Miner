@@ -164,7 +164,7 @@
   },
   "disclosure": "all nine stations used for selection; in-sample optimisation",
   "engine": "CHAOS-Reverse-Miner/c5-v2-optimizer",
-  "generated_at_utc": "2026-12-02T12:16:19+00:00",
+  "generated_at_utc": "2026-12-03T16:17:58+00:00",
   "grid": "1990-01-02..2026-09-11 business days",
   "layers": [
     {
@@ -277,8 +277,8 @@
     },
     {
       "catch_count": 9,
-      "false_alarms": 550,
-      "false_alarms_per_year": 14.99,
+      "false_alarms": 551,
+      "false_alarms_per_year": 15.018,
       "k": 5,
       "kind": "weighted",
       "mean_lead_days": 15.8,
@@ -287,8 +287,8 @@
     },
     {
       "catch_count": 9,
-      "false_alarms": 551,
-      "false_alarms_per_year": 15.018,
+      "false_alarms": 552,
+      "false_alarms_per_year": 15.045,
       "k": 4,
       "kind": "unweighted",
       "mean_lead_days": 15.8,
@@ -307,8 +307,8 @@
     },
     {
       "catch_count": 9,
-      "false_alarms": 646,
-      "false_alarms_per_year": 17.607,
+      "false_alarms": 647,
+      "false_alarms_per_year": 17.634,
       "k": 4,
       "kind": "weighted",
       "mean_lead_days": 16.9,
@@ -317,8 +317,8 @@
     },
     {
       "catch_count": 9,
-      "false_alarms": 651,
-      "false_alarms_per_year": 17.743,
+      "false_alarms": 652,
+      "false_alarms_per_year": 17.771,
       "k": 3,
       "kind": "unweighted",
       "mean_lead_days": 16.9,
@@ -327,8 +327,8 @@
     },
     {
       "catch_count": 9,
-      "false_alarms": 750,
-      "false_alarms_per_year": 20.442,
+      "false_alarms": 749,
+      "false_alarms_per_year": 20.414,
       "k": 3,
       "kind": "weighted",
       "mean_lead_days": 17.0,
@@ -337,8 +337,8 @@
     },
     {
       "catch_count": 8,
-      "false_alarms": 416,
-      "false_alarms_per_year": 11.338,
+      "false_alarms": 415,
+      "false_alarms_per_year": 11.311,
       "k": 6,
       "kind": "weighted",
       "mean_lead_days": 16.8,
@@ -347,8 +347,8 @@
     },
     {
       "catch_count": 8,
-      "false_alarms": 420,
-      "false_alarms_per_year": 11.447,
+      "false_alarms": 419,
+      "false_alarms_per_year": 11.42,
       "k": 5,
       "kind": "weighted",
       "mean_lead_days": 16.8,
@@ -357,8 +357,8 @@
     },
     {
       "catch_count": 8,
-      "false_alarms": 421,
-      "false_alarms_per_year": 11.475,
+      "false_alarms": 420,
+      "false_alarms_per_year": 11.447,
       "k": 4,
       "kind": "unweighted",
       "mean_lead_days": 16.8,
@@ -367,8 +367,8 @@
     },
     {
       "catch_count": 8,
-      "false_alarms": 547,
-      "false_alarms_per_year": 14.909,
+      "false_alarms": 548,
+      "false_alarms_per_year": 14.936,
       "k": 6,
       "kind": "weighted",
       "mean_lead_days": 17.8,
@@ -387,8 +387,8 @@
     },
     {
       "catch_count": 7,
-      "false_alarms": 383,
-      "false_alarms_per_year": 10.439,
+      "false_alarms": 382,
+      "false_alarms_per_year": 10.412,
       "k": 5,
       "kind": "unweighted",
       "mean_lead_days": 18.3,
