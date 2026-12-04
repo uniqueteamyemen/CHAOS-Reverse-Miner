@@ -1,6 +1,6 @@
 # Paper Trading Replay 2023-2026 - Deterministic 3-State Engine
 
-Replay: `2023-01-01` to `2026-10-01` (45 monthly decisions).
+Replay: `2023-01-01` to `2026-11-01` (46 monthly decisions).
 
 ## 1. Pre-committed protocol
 
@@ -24,7 +24,7 @@ Pinned thresholds SHA-256: `189ed2ee461fcc49292d3413c0f5d6c124ea8b656415e8391127
 |---|---|
 | ALARM episodes | **1** (max 3) |
 | WATCH episodes | 3 |
-| False alarms per year | **0.267** (budget 1.0) |
+| False alarms per year | **0.261** (budget 1.0) |
 | Crisis check | not_applicable: no registered crisis anchor inside the replay period |
 | **Verdict** | **PASS** |
 
@@ -52,13 +52,13 @@ per the protocol and disclosed here instead of being hidden.
 ## 3. Live snapshot
 
 As of the latest FRED release, the system state is **QUIET**
-(decision month `2026-10`), triggers:
+(decision month `2026-11`), triggers:
 none.
 
 | Series | As of | Trend z | Macro resonance | ICSA sahm | Brent ph_down | Unlatched |
 |---|---|---|---|---|---|---|
-| UNRATE | 2026-10-01 | -0.848 | False | - | - | - |
-| PAYEMS | 2026-10-01 | - | False | - | - | - |
+| UNRATE | 2026-11-01 | -0.674 | False | - | - | - |
+| PAYEMS | 2026-11-01 | - | False | - | - | - |
 | ICSA | 2026-11-28 | - | - | 0.0 | - | - |
 | WCOILBRENTEU | 2026-09-04 | 0.3564 | - | - | 0.0 | True |
 

@@ -7,15 +7,15 @@
       "start": "1967-01-07"
     },
     "PAYEMS": {
-      "end": "2026-10-01",
-      "rows": 1054,
-      "sha256": "968f9252d00246e2b6cf40307e01eef7a413ec936fcc45c7498347a509a2dc32",
+      "end": "2026-11-01",
+      "rows": 1055,
+      "sha256": "29bdd624081ff5b8fbe062c0ef67afc6107c523b4d42407e6f10f089d2b12ad1",
       "start": "1939-01-01"
     },
     "UNRATE": {
-      "end": "2026-10-01",
-      "rows": 945,
-      "sha256": "fb669461abc34e00324b940be6bad1c7f89117652f28587196a7b8bf4a9f56a1",
+      "end": "2026-11-01",
+      "rows": 946,
+      "sha256": "2e01edb288c3e74a52da35706133d763ec6b488b56d5edb51a0ef57fa01e7754",
       "start": "1948-01-01"
     },
     "WCOILBRENTEU": {
@@ -28,7 +28,7 @@
   "deterministic": true,
   "engine": "chaos_engine-v1.0.0",
   "live_state": {
-    "decision_month": "2026-10",
+    "decision_month": "2026-11",
     "series": {
       "ICSA": {
         "as_of": "2026-11-28",
@@ -37,14 +37,14 @@
         "threshold": 0.358678
       },
       "PAYEMS": {
-        "as_of": "2026-10-01",
+        "as_of": "2026-11-01",
         "macro_resonance": false
       },
       "UNRATE": {
-        "as_of": "2026-10-01",
+        "as_of": "2026-11-01",
         "macro_resonance": false,
         "trend_slope_fires": false,
-        "trend_slope_z": -0.848
+        "trend_slope_z": -0.674
       },
       "WCOILBRENTEU": {
         "as_of": "2026-09-04",
@@ -92,10 +92,10 @@
       }
     ],
     "crisis_check": "not_applicable: no registered crisis anchor inside the replay period",
-    "end": "2026-10-01",
+    "end": "2026-11-01",
     "false_alarm_budget_per_year": 1.0,
-    "false_alarms_per_year": 0.267,
-    "months": 45,
+    "false_alarms_per_year": 0.261,
+    "months": 46,
     "release_lag": {},
     "start": "2023-01-01",
     "verdict": "PASS",
@@ -144,7 +144,7 @@
         ]
       }
     ],
-    "years": 3.748
+    "years": 3.833
   },
   "thresholds": {
     "fusion": {

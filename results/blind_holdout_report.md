@@ -1,6 +1,6 @@
 # Blind Holdout Report - CHAOS-Reverse-Miner v2.0
 
-Generated: `2026-12-03T16:17:27+00:00`
+Generated: `2026-12-04T21:48:21+00:00`
 
 Every number below is computed by `python -m stress_test.blind_validator` from
 the raw FRED bytes fingerprinted in section 2. Nothing is estimated.
@@ -26,8 +26,8 @@ the raw FRED bytes fingerprinted in section 2. Nothing is estimated.
 
 | Series | Start | End | Rows | SHA-256 (prefix) |
 |---|---|---|---|---|
-| UNRATE | 1948-01-01 | 2026-10-01 | 945 | `fb669461abc34e00...` |
-| PAYEMS | 1939-01-01 | 2026-10-01 | 1054 | `968f9252d00246e2...` |
+| UNRATE | 1948-01-01 | 2026-11-01 | 946 | `2e01edb288c3e74a...` |
+| PAYEMS | 1939-01-01 | 2026-11-01 | 1055 | `29bdd624081ff5b8...` |
 | ICSA | 1967-01-07 | 2026-11-28 | 3126 | `e58fd791469a4c35...` |
 | WCOILBRENTEU | 1987-05-15 | 2026-09-04 | 2052 | `72a5e568a787f6ba...` |
 
@@ -64,7 +64,7 @@ formula reach 5/6 without crying wolf?
 
 | CUSUM threshold | Cold catches | Cold false alarms | FA per 1000 |
 |---|---|---|---|
-| 2.0 | 5/6 | 192 | 52.4 |
+| 2.0 | 5/6 | 192 | 52.3 |
 | 3.0 | 4/6 | 145 | 39.5 |
 | 4.0 | 4/6 | 111 | 30.3 |
 | 6.0 | 4/6 | 73 | 19.9 |
@@ -86,7 +86,6 @@ Current status: UNRATE: quiet (last 3 obs), PAYEMS: firing (last 3 obs), ICSA: q
 
 | Date | Transform value | Huber+ | CUSUM+ | Vol ratio | Accel z | Signal |
 |---|---|---|---|---|---|---|
-| 2025-11-01 | +0.10000 | 0.69 | 12.19 | 0.69 | 0.42 | - |
 | 2025-12-01 | -0.10000 | 0.00 | 11.27 | 0.85 | -1.06 | - |
 | 2026-01-01 | -0.10000 | 0.00 | 10.34 | 1.01 | -0.45 | - |
 | 2026-02-01 | +0.10000 | 0.17 | 10.77 | 1.03 | 1.51 | - |
@@ -98,12 +97,12 @@ Current status: UNRATE: quiet (last 3 obs), PAYEMS: firing (last 3 obs), ICSA: q
 | 2026-08-01 | +0.00000 | 0.00 | 7.24 | 0.55 | 1.01 | - |
 | 2026-09-01 | +0.10000 | 0.17 | 7.67 | 0.90 | 1.09 | - |
 | 2026-10-01 | -0.10000 | 0.00 | 6.74 | 0.90 | -0.92 | - |
+| 2026-11-01 | -0.10000 | 0.00 | 5.82 | 0.88 | -0.19 | - |
 
 ### PAYEMS
 
 | Date | Transform value | Huber- | CUSUM- | Vol ratio | Accel z | Signal |
 |---|---|---|---|---|---|---|
-| 2025-11-01 | +0.00026 | 1.18 | 33.68 | 1.07 | -1.03 | **ALARM** |
 | 2025-12-01 | -0.00011 | 1.22 | 33.97 | 1.02 | -0.04 | **ALARM** |
 | 2026-01-01 | +0.00101 | 0.11 | 33.11 | 1.35 | -1.83 | **ALARM** |
 | 2026-02-01 | -0.00098 | 0.85 | 34.10 | 1.34 | 2.08 | **ALARM** |
@@ -113,8 +112,9 @@ Current status: UNRATE: quiet (last 3 obs), PAYEMS: firing (last 3 obs), ICSA: q
 | 2026-06-01 | +0.00020 | 0.00 | 31.82 | 0.84 | 0.42 | **ALARM** |
 | 2026-07-01 | -0.00006 | 0.00 | 31.96 | 0.68 | 0.53 | **ALARM** |
 | 2026-08-01 | +0.00117 | 0.00 | 30.70 | 0.82 | -1.31 | **ALARM** |
-| 2026-09-01 | +0.00038 | 0.00 | 30.39 | 0.84 | 0.29 | **ALARM** |
-| 2026-10-01 | +0.00104 | 0.00 | 29.35 | 0.89 | -0.69 | **ALARM** |
+| 2026-09-01 | +0.00002 | 0.00 | 30.74 | 0.90 | 0.73 | **ALARM** |
+| 2026-10-01 | +0.00090 | 0.00 | 29.80 | 0.96 | -0.67 | **ALARM** |
+| 2026-11-01 | -0.00004 | 0.00 | 29.92 | 0.96 | 0.70 | **ALARM** |
 
 ### ICSA
 
@@ -264,14 +264,13 @@ are both calibrated strictly before 2005.
 ### 8.6 Live radar (last 12 observations, late 2026)
 
 Monthly A (resonance): `CROSS_SERIES_MACRO_GATE(window=fast, lead=long, huber_thr=4.0, cusum_thr=4.0, cusum_slack=0.5, resonance<=2mo)`  
-Monthly B (trend relay): `TREND_SLOPE(k=6, thr=2.0)`, latest z = -0.85, signal in last 3 obs: no  
+Monthly B (trend relay): `TREND_SLOPE(k=6, thr=2.0)`, latest z = -0.67, signal in last 3 obs: no  
 Weekly specialist: `CASCADE_HUBER_THEN_CUSUM(window=fast, lead=short, huber_thr=4.0, cusum_thr=4.0, cusum_slack=0.1)`
 
 #### UNRATE (quiet - last 3 obs)
 
 | Date | Transform | Huber+ | Huber- | CUSUM+ | CUSUM- | Vol | Accel | Signal |
 |---|---|---|---|---|---|---|---|---|
-| 2025-11-01 | +0.10000 | 0.69 | 0.00 | 0.70 | 0.00 | 0.51 | 0.42 | - |
 | 2025-12-01 | -0.10000 | 0.00 | 0.17 | 0.00 | 0.17 | 0.98 | -1.15 | - |
 | 2026-01-01 | -0.10000 | 0.00 | 0.35 | 0.00 | 0.35 | 1.02 | -0.38 | - |
 | 2026-02-01 | +0.10000 | 0.17 | 0.00 | 0.17 | 0.00 | 1.02 | 1.43 | - |
@@ -283,12 +282,12 @@ Weekly specialist: `CASCADE_HUBER_THEN_CUSUM(window=fast, lead=short, huber_thr=
 | 2026-08-01 | +0.00000 | 0.00 | 0.00 | 0.00 | 0.00 | 0.52 | 0.95 | - |
 | 2026-09-01 | +0.10000 | 0.17 | 0.00 | 0.17 | 0.00 | 0.97 | 1.64 | - |
 | 2026-10-01 | -0.10000 | 0.00 | 0.17 | 0.00 | 0.17 | 0.95 | -1.05 | - |
+| 2026-11-01 | -0.10000 | 0.00 | 0.35 | 0.00 | 0.35 | 1.07 | -0.45 | - |
 
 #### PAYEMS (quiet - last 3 obs)
 
 | Date | Transform | Huber+ | Huber- | CUSUM+ | CUSUM- | Vol | Accel | Signal |
 |---|---|---|---|---|---|---|---|---|
-| 2025-11-01 | +0.00026 | 0.00 | 1.09 | 0.00 | 13.73 | 1.34 | 1.17 | - |
 | 2025-12-01 | -0.00011 | 0.00 | 1.11 | 0.00 | 13.75 | 1.06 | 0.04 | - |
 | 2026-01-01 | +0.00101 | 0.55 | 0.00 | 0.55 | 12.20 | 0.98 | 1.56 | - |
 | 2026-02-01 | -0.00098 | 0.00 | 0.84 | 0.00 | 13.46 | 1.53 | -1.86 | - |
@@ -298,8 +297,9 @@ Weekly specialist: `CASCADE_HUBER_THEN_CUSUM(window=fast, lead=short, huber_thr=
 | 2026-06-01 | +0.00020 | 0.08 | 0.00 | 0.10 | 9.36 | 0.62 | -0.46 | - |
 | 2026-07-01 | -0.00006 | 0.00 | 0.04 | 0.00 | 9.40 | 0.38 | -0.63 | - |
 | 2026-08-01 | +0.00117 | 0.84 | 0.00 | 0.90 | 7.50 | 1.01 | 1.60 | - |
-| 2026-09-01 | +0.00038 | 0.44 | 0.00 | 0.50 | 6.90 | 0.97 | -0.18 | - |
-| 2026-10-01 | +0.00104 | 0.89 | 0.00 | 0.94 | 5.46 | 0.64 | 1.01 | - |
+| 2026-09-01 | +0.00002 | 0.00 | 0.00 | 0.06 | 7.34 | 1.07 | -0.68 | - |
+| 2026-10-01 | +0.00090 | 0.39 | 0.00 | 0.45 | 5.95 | 0.92 | 1.11 | - |
+| 2026-11-01 | -0.00004 | 0.00 | 0.00 | 0.00 | 5.83 | 0.80 | -0.65 | - |
 
 #### ICSA (quiet - last 3 obs)
 

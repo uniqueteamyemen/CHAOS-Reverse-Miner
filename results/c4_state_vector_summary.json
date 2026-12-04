@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-03T16:17:08+00:00",
+  "generated_at_utc": "2026-12-04T21:48:04+00:00",
   "engine": "CHAOS-Reverse-Miner/c4-precursor-miner",
   "anchors": 25,
   "pre_2005_anchors": 17,
@@ -84,7 +84,7 @@
       "cold_hits": 0,
       "cold_events": 2,
       "cold_fa": 2,
-      "cold_fa_per_1000": 7.634,
+      "cold_fa_per_1000": 7.605,
       "qualified": true
     },
     {
@@ -132,7 +132,7 @@
       "cold_hits": 3,
       "cold_events": 5,
       "cold_fa": 1,
-      "cold_fa_per_1000": 3.817,
+      "cold_fa_per_1000": 3.802,
       "qualified": true
     },
     {
@@ -276,7 +276,7 @@
       "cold_hits": 0,
       "cold_events": 2,
       "cold_fa": 2,
-      "cold_fa_per_1000": 7.634,
+      "cold_fa_per_1000": 7.605,
       "qualified": false
     },
     {
@@ -324,7 +324,7 @@
       "cold_hits": 0,
       "cold_events": 3,
       "cold_fa": 2,
-      "cold_fa_per_1000": 7.663,
+      "cold_fa_per_1000": 7.634,
       "qualified": false
     },
     {
@@ -340,7 +340,7 @@
       "cold_hits": 1,
       "cold_events": 3,
       "cold_fa": 1,
-      "cold_fa_per_1000": 3.831,
+      "cold_fa_per_1000": 3.817,
       "qualified": false
     },
     {
@@ -488,7 +488,7 @@
       "cold_hits": 1,
       "cold_events": 2,
       "cold_fa": 2,
-      "cold_fa_per_1000": 7.634,
+      "cold_fa_per_1000": 7.605,
       "qualified": false
     },
     {
@@ -504,7 +504,7 @@
       "cold_hits": 3,
       "cold_events": 3,
       "cold_fa": 5,
-      "cold_fa_per_1000": 19.157,
+      "cold_fa_per_1000": 19.084,
       "qualified": false
     },
     {
@@ -520,7 +520,7 @@
       "cold_hits": 3,
       "cold_events": 3,
       "cold_fa": 5,
-      "cold_fa_per_1000": 19.157,
+      "cold_fa_per_1000": 19.084,
       "qualified": false
     },
     {
@@ -536,7 +536,7 @@
       "cold_hits": 2,
       "cold_events": 2,
       "cold_fa": 16,
-      "cold_fa_per_1000": 61.069,
+      "cold_fa_per_1000": 60.837,
       "qualified": false
     },
     {
@@ -552,7 +552,7 @@
       "cold_hits": 1,
       "cold_events": 2,
       "cold_fa": 16,
-      "cold_fa_per_1000": 61.069,
+      "cold_fa_per_1000": 60.837,
       "qualified": false
     }
   ],

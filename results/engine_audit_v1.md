@@ -8,8 +8,8 @@ Pinned thresholds SHA-256: `189ed2ee461fcc49292d3413c0f5d6c124ea8b656415e8391127
 |---|---|---|---|---|---|
 | 2015-2022 (out-of-sample) | zero | 3 | 4 | 0.379 | **PASS** |
 | 2015-2022 (out-of-sample) | release-lag | 3 | 2 | 0.379 | **PASS** |
-| 2023-2026 (protocol period) | zero | 1 | 3 | 0.267 | **PASS** |
-| 2023-2026 (protocol period) | release-lag | 1 | 2 | 0.267 | **PASS** |
+| 2023-2026 (protocol period) | zero | 1 | 3 | 0.261 | **PASS** |
+| 2023-2026 (protocol period) | release-lag | 1 | 2 | 0.261 | **PASS** |
 
 ## 2015-2022 (out-of-sample)
 

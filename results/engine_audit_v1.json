@@ -1,7 +1,7 @@
 {
   "budget": 3,
   "engine": "chaos_engine-v1.0.0",
-  "generated_at_utc": "2026-12-03T16:17:32+00:00",
+  "generated_at_utc": "2026-12-04T21:48:27+00:00",
   "runs": [
     {
       "alarm_count": 3,
@@ -235,10 +235,10 @@
         }
       ],
       "crisis_check": "not_applicable: no registered crisis anchor inside the replay period",
-      "end": "2026-10-01",
-      "false_alarms_per_year": 0.267,
+      "end": "2026-11-01",
+      "false_alarms_per_year": 0.261,
       "lag": "zero",
-      "months": 45,
+      "months": 46,
       "release_lag": {},
       "segment": "2023-2026 (protocol period)",
       "start": "2023-01-01",
@@ -289,7 +289,7 @@
           ]
         }
       ],
-      "years": 3.748
+      "years": 3.833
     },
     {
       "alarm_count": 1,
@@ -310,10 +310,10 @@
         }
       ],
       "crisis_check": "not_applicable: no registered crisis anchor inside the replay period",
-      "end": "2026-10-01",
-      "false_alarms_per_year": 0.267,
+      "end": "2026-11-01",
+      "false_alarms_per_year": 0.261,
       "lag": "release-lag",
-      "months": 45,
+      "months": 46,
       "release_lag": {
         "ICSA": "7 days 00:00:00",
         "PAYEMS": "<DateOffset: months=1>",
@@ -355,7 +355,7 @@
           ]
         }
       ],
-      "years": 3.748
+      "years": 3.833
     }
   ],
   "segments": [
@@ -599,10 +599,10 @@
             }
           ],
           "crisis_check": "not_applicable: no registered crisis anchor inside the replay period",
-          "end": "2026-10-01",
-          "false_alarms_per_year": 0.267,
+          "end": "2026-11-01",
+          "false_alarms_per_year": 0.261,
           "lag": "zero",
-          "months": 45,
+          "months": 46,
           "release_lag": {},
           "segment": "2023-2026 (protocol period)",
           "start": "2023-01-01",
@@ -653,7 +653,7 @@
               ]
             }
           ],
-          "years": 3.748
+          "years": 3.833
         },
         {
           "alarm_count": 1,
@@ -674,10 +674,10 @@
             }
           ],
           "crisis_check": "not_applicable: no registered crisis anchor inside the replay period",
-          "end": "2026-10-01",
-          "false_alarms_per_year": 0.267,
+          "end": "2026-11-01",
+          "false_alarms_per_year": 0.261,
           "lag": "release-lag",
-          "months": 45,
+          "months": 46,
           "release_lag": {
             "ICSA": "7 days 00:00:00",
             "PAYEMS": "<DateOffset: months=1>",
@@ -719,7 +719,7 @@
               ]
             }
           ],
-          "years": 3.748
+          "years": 3.833
         }
       ]
     }
