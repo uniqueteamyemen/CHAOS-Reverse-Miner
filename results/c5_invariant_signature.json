@@ -181,7 +181,7 @@
     "- The **credit layer did not fire** in the 2015 window; the catch came from financial conditions and oil. The credit layer therefore did not add information for this episode.",
     "- False alarms: 21 episodes in 21.69 years (0.968/year). This is comparable to the v1.0 budget but was not pre-registered for C5."
   ],
-  "generated_at_utc": "2026-12-10T04:55:30+00:00",
+  "generated_at_utc": "2026-12-11T06:58:01+00:00",
   "layers": [
     {
       "feature": "trend_slope_z",

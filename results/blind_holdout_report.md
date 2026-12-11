@@ -1,6 +1,6 @@
 # Blind Holdout Report - CHAOS-Reverse-Miner v2.0
 
-Generated: `2026-12-10T04:54:37+00:00`
+Generated: `2026-12-11T06:57:26+00:00`
 
 Every number below is computed by `python -m stress_test.blind_validator` from
 the raw FRED bytes fingerprinted in section 2. Nothing is estimated.
@@ -28,7 +28,7 @@ the raw FRED bytes fingerprinted in section 2. Nothing is estimated.
 |---|---|---|---|---|
 | UNRATE | 1948-01-01 | 2026-11-01 | 946 | `2e01edb288c3e74a...` |
 | PAYEMS | 1939-01-01 | 2026-11-01 | 1055 | `29bdd624081ff5b8...` |
-| ICSA | 1967-01-07 | 2026-11-28 | 3126 | `e58fd791469a4c35...` |
+| ICSA | 1967-01-07 | 2026-12-05 | 3127 | `4a373ee38cef839d...` |
 | WCOILBRENTEU | 1987-05-15 | 2026-09-04 | 2052 | `72a5e568a787f6ba...` |
 
 ## 3. Frozen candidates (selected on pre-2005 only)
@@ -120,7 +120,6 @@ Current status: UNRATE: quiet (last 3 obs), PAYEMS: firing (last 3 obs), ICSA: q
 
 | Date | Transform value | Huber+ | CUSUM+ | Vol ratio | Accel z | Signal |
 |---|---|---|---|---|---|---|
-| 2026-09-12 | -0.04445 | 0.00 | 0.00 | 0.69 | -0.69 | - |
 | 2026-09-19 | +0.00000 | 0.00 | 0.00 | 0.69 | 0.45 | - |
 | 2026-09-26 | +0.00504 | 0.00 | 0.00 | 0.43 | 0.31 | - |
 | 2026-10-03 | -0.00504 | 0.00 | 0.00 | 0.40 | 0.02 | - |
@@ -132,6 +131,7 @@ Current status: UNRATE: quiet (last 3 obs), PAYEMS: firing (last 3 obs), ICSA: q
 | 2026-11-14 | +0.00000 | 0.34 | 1.19 | 0.60 | -0.38 | - |
 | 2026-11-21 | -0.05599 | 0.00 | 0.00 | 0.78 | -1.20 | - |
 | 2026-11-28 | -0.05378 | 0.00 | 0.00 | 0.84 | -0.53 | - |
+| 2026-12-05 | +0.06419 | 0.84 | 1.51 | 1.07 | 2.00 | - |
 
 ### WCOILBRENTEU
 
@@ -305,7 +305,6 @@ Weekly specialist: `CASCADE_HUBER_THEN_CUSUM(window=fast, lead=short, huber_thr=
 
 | Date | Transform | Huber+ | Huber- | CUSUM+ | CUSUM- | Vol | Accel | Signal |
 |---|---|---|---|---|---|---|---|---|
-| 2026-09-12 | -0.04445 | 0.00 | 0.52 | 5.07 | 2.32 | 0.74 | -0.69 | - |
 | 2026-09-19 | +0.00000 | 0.00 | 0.07 | 4.92 | 2.27 | 0.44 | 0.39 | - |
 | 2026-09-26 | +0.00504 | 0.00 | 0.00 | 4.89 | 2.11 | 0.44 | 0.32 | - |
 | 2026-10-03 | -0.00504 | 0.00 | 0.00 | 4.66 | 2.13 | 0.43 | -0.02 | - |
@@ -317,6 +316,7 @@ Weekly specialist: `CASCADE_HUBER_THEN_CUSUM(window=fast, lead=short, huber_thr=
 | 2026-11-14 | +0.00000 | 0.34 | 0.00 | 4.53 | 1.06 | 0.68 | -0.42 | - |
 | 2026-11-21 | -0.05599 | 0.00 | 0.84 | 2.97 | 2.43 | 0.86 | -1.31 | - |
 | 2026-11-28 | -0.05378 | 0.00 | 1.69 | 1.46 | 3.74 | 0.94 | -0.58 | - |
+| 2026-12-05 | +0.06419 | 0.84 | 0.00 | 3.04 | 1.95 | 1.16 | 2.17 | - |
 
 #### WCOILBRENTEU (quiet - last 3 obs)
 

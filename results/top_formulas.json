@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T04:54:01+00:00",
+  "generated_at_utc": "2026-12-11T06:57:04+00:00",
   "engine": "CHAOS-Reverse-Miner/reverse_miner-v2.0",
   "scoring": {
     "score": "catch_rate_pct - 15.0 * false_alarms_per_1000",
@@ -128,10 +128,10 @@
       "end": "2026-11-01"
     },
     "ICSA": {
-      "sha256": "e58fd791469a4c359e0745b4a87f0310a12b615b430f0e0f7bace741707cb6bc",
-      "rows": 3126,
+      "sha256": "4a373ee38cef839d33329fb5e0c99a8674ebdb110bc983d63762469bfb8e1c7d",
+      "rows": 3127,
       "start": "1967-01-07",
-      "end": "2026-11-28"
+      "end": "2026-12-05"
     },
     "WCOILBRENTEU": {
       "sha256": "72a5e568a787f6babe4d25b84c76be739cc0b12b6f0b8fad8c16be07a12fb3f9",
@@ -321,8 +321,8 @@
         "events_total": 25,
         "catch_rate_pct": 40.0,
         "false_alarms": 38,
-        "false_alarms_per_1000": 4.119,
-        "score": -21.782
+        "false_alarms_per_1000": 4.118,
+        "score": -21.775
       },
       "event_hits": [
         "NBER_1969_PEAK",
@@ -366,7 +366,7 @@
         "catch_rate_pct": 40.0,
         "false_alarms": 39,
         "false_alarms_per_1000": 4.227,
-        "score": -23.408
+        "score": -23.401
       },
       "event_hits": [
         "NBER_1969_PEAK",
@@ -410,7 +410,7 @@
         "catch_rate_pct": 40.0,
         "false_alarms": 39,
         "false_alarms_per_1000": 4.227,
-        "score": -23.408
+        "score": -23.401
       },
       "event_hits": [
         "NBER_1969_PEAK",
@@ -454,7 +454,7 @@
         "catch_rate_pct": 40.0,
         "false_alarms": 57,
         "false_alarms_per_1000": 6.178,
-        "score": -52.673
+        "score": -52.663
       },
       "event_hits": [
         "NBER_1969_PEAK",
@@ -497,8 +497,8 @@
         "events_total": 25,
         "catch_rate_pct": 40.0,
         "false_alarms": 58,
-        "false_alarms_per_1000": 6.287,
-        "score": -54.299
+        "false_alarms_per_1000": 6.286,
+        "score": -54.289
       },
       "event_hits": [
         "NBER_1969_PEAK",
@@ -541,8 +541,8 @@
         "events_total": 25,
         "catch_rate_pct": 40.0,
         "false_alarms": 58,
-        "false_alarms_per_1000": 6.287,
-        "score": -54.299
+        "false_alarms_per_1000": 6.286,
+        "score": -54.289
       },
       "event_hits": [
         "NBER_1969_PEAK",
@@ -585,8 +585,8 @@
         "events_total": 25,
         "catch_rate_pct": 48.0,
         "false_alarms": 63,
-        "false_alarms_per_1000": 6.829,
-        "score": -54.428
+        "false_alarms_per_1000": 6.828,
+        "score": -54.417
       },
       "event_hits": [
         "NBER_1969_PEAK",
@@ -631,8 +631,8 @@
         "events_total": 25,
         "catch_rate_pct": 48.0,
         "false_alarms": 64,
-        "false_alarms_per_1000": 6.937,
-        "score": -56.054
+        "false_alarms_per_1000": 6.936,
+        "score": -56.042
       },
       "event_hits": [
         "NBER_1969_PEAK",
@@ -678,7 +678,7 @@
         "catch_rate_pct": 40.0,
         "false_alarms": 60,
         "false_alarms_per_1000": 6.503,
-        "score": -57.55
+        "score": -57.54
       },
       "event_hits": [
         "NBER_1969_PEAK",
@@ -722,7 +722,7 @@
         "catch_rate_pct": 40.0,
         "false_alarms": 60,
         "false_alarms_per_1000": 6.503,
-        "score": -57.55
+        "score": -57.54
       },
       "event_hits": [
         "NBER_1969_PEAK",
